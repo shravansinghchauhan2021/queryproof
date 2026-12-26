@@ -1,0 +1,137 @@
+macros:
+  V: "o.order_status NOT IN ('canceled','unavailable')"
+  I: "orders o JOIN order_items i USING (order_id)"
+  P: "JOIN products p USING (product_id) LEFT JOIN category_translation t USING (product_category_name)"
+  CAT: "COALESCE(t.product_category_name_english, p.product_category_name, 'unknown')"
+  DEL: "o.order_status = 'delivered' AND o.order_delivered_customer_date IS NOT NULL"
+  LATE: "(o.order_delivered_customer_date::date > o.order_estimated_delivery_date::date)::int"
+  DAYS: "EXTRACT(EPOCH FROM o.order_delivered_customer_date - o.order_purchase_timestamp)/86400"
+  M: "date_trunc('month', o.order_purchase_timestamp)::date"
+  Y17: "o.order_purchase_timestamp >= '2017-01-01' AND o.order_purchase_timestamp < '2018-01-01'"
+  Y18: "o.order_purchase_timestamp >= '2018-01-01' AND o.order_purchase_timestamp < '2019-01-01'"
+simple:
+  - {q: "How many orders have the status shipped?", sql: "SELECT COUNT(*) FROM orders WHERE order_status = 'shipped'"}
+  - {q: "How many sellers are registered in the state of SP?", sql: "SELECT COUNT(*) FROM sellers WHERE seller_state = 'SP'", needs: [rule.states]}
+  - {q: "What is the highest single item price ever sold, counting all orders?", sql: "SELECT MAX(price) FROM order_items"}
+  - {q: "How many orders are there for each order status?", sql: "SELECT order_status, COUNT(*) FROM orders GROUP BY 1"}
+  - {q: "How many products are in the catalogue?", sql: "SELECT COUNT(*) FROM products"}
+  - {q: "How many products have no category?", sql: "SELECT COUNT(*) FROM products WHERE product_category_name IS NULL", needs: [rule.category]}
+  - {q: "What is the average review score across all reviews?", sql: "SELECT AVG(review_score) FROM order_reviews", needs: [metric.review_score]}
+  - {q: "How many reviews were given for each score from 1 to 5?", sql: "SELECT review_score, COUNT(*) FROM order_reviews GROUP BY 1"}
+  - {q: "How many reviews include a written comment message?", sql: "SELECT COUNT(*) FROM order_reviews WHERE review_comment_message IS NOT NULL"}
+  - {q: "Which 5 cities have the most sellers, and how many sellers does each have?", sql: "SELECT seller_city, COUNT(*) FROM sellers GROUP BY 1 ORDER BY 2 DESC LIMIT 5"}
+  - {q: "What is the heaviest product weight in grams?", sql: "SELECT MAX(product_weight_g) FROM products"}
+  - {q: "How many payment records used boleto?", sql: "SELECT COUNT(*) FROM order_payments WHERE payment_type = 'boleto'"}
+  - {q: "What is the largest number of installments used in any payment?", sql: "SELECT MAX(payment_installments) FROM order_payments"}
+  - {q: "What is the total payment value for each payment type, over all orders?", sql: "SELECT payment_type, SUM(payment_value) FROM order_payments GROUP BY 1", needs: [metric.payment_value]}
+  - {q: "What was the date and time of the first order ever placed?", sql: "SELECT MIN(order_purchase_timestamp) FROM orders"}
+  - {q: "How many different product categories are there, using the original category names?", sql: "SELECT COUNT(DISTINCT product_category_name) FROM products"}
+  - {q: "What is the average number of photos per product, ignoring products with no photo information?", sql: "SELECT AVG(product_photos_qty) FROM products"}
+  - {q: "How many customer states are there in the data?", sql: "SELECT COUNT(DISTINCT customer_state) FROM customers", needs: [rule.states]}
+  - {q: "List the 3 seller states with the most sellers.", sql: "SELECT seller_state, COUNT(*) FROM sellers GROUP BY 1 ORDER BY 2 DESC LIMIT 3", gold_columns: 1}
+  - {q: "What is the median review score?", sql: "SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY review_score) FROM order_reviews"}
+  - {q: "What percentage of reviews are bad reviews?", sql: "SELECT 100.0 * AVG((review_score <= 2)::int) FROM order_reviews", needs: [metric.bad_review_rate]}
+  - {q: "What is the average number of installments for credit card payments?", sql: "SELECT AVG(payment_installments) FROM order_payments WHERE payment_type = 'credit_card'", needs: [metric.installments]}
+  - {q: "What is the largest freight charged on a single item, counting all orders?", sql: "SELECT MAX(freight_value) FROM order_items"}
+  - {q: "How many products weigh more than 10 kilograms?", sql: "SELECT COUNT(*) FROM products WHERE product_weight_g > 10000"}
+  - {q: "How many orders were paid with more than one payment record?", sql: "SELECT COUNT(*) FROM (SELECT order_id FROM order_payments GROUP BY 1 HAVING COUNT(*) > 1) x"}
+join:
+  - {q: "What are the top 10 product categories by revenue? Show the English name and the revenue.", sql: "SELECT {CAT}, SUM(i.price) FROM {I} {P} WHERE {V} GROUP BY 1 ORDER BY 2 DESC LIMIT 10", needs: [metric.revenue, rule.category]}
+  - {q: "Revenue by customer state, all states.", sql: "SELECT c.customer_state, SUM(i.price) FROM {I} JOIN customers c USING (customer_id) WHERE {V} GROUP BY 1", needs: [metric.revenue, rule.states]}
+  - {q: "Which 5 customer states have the longest average delivery time, and what is it in days?", sql: "SELECT c.customer_state, AVG({DAYS}) FROM orders o JOIN customers c USING (customer_id) WHERE {DEL} GROUP BY 1 ORDER BY 2 DESC LIMIT 5", needs: [metric.delivery_days]}
+  - {q: "What is the late delivery rate for each customer state?", sql: "SELECT c.customer_state, 100.0 * AVG({LATE}) FROM orders o JOIN customers c USING (customer_id) WHERE {DEL} GROUP BY 1", needs: [metric.late_rate]}
+  - {q: "How many units of health_beauty products were sold?", sql: "SELECT COUNT(*) FROM {I} {P} WHERE {V} AND t.product_category_name_english = 'health_beauty'", needs: [metric.units]}
+  - {q: "What is the revenue from sellers based in RJ?", sql: "SELECT SUM(i.price) FROM {I} JOIN sellers s USING (seller_id) WHERE {V} AND s.seller_state = 'RJ'", needs: [metric.revenue]}
+  - {q: "Which seller has the highest revenue? Give the seller id and the revenue.", sql: "SELECT i.seller_id, SUM(i.price) FROM {I} WHERE {V} GROUP BY 1 ORDER BY 2 DESC LIMIT 1", needs: [metric.revenue]}
+  - {q: "How many units were shipped by sellers to customers in the same state as the seller?", sql: "SELECT COUNT(*) FROM {I} JOIN customers c USING (customer_id) JOIN sellers s USING (seller_id) WHERE {V} AND c.customer_state = s.seller_state", needs: [metric.units]}
+  - {q: "What is the GMV for customers in Minas Gerais?", sql: "SELECT SUM(i.price + i.freight_value) FROM {I} JOIN customers c USING (customer_id) WHERE {V} AND c.customer_state = 'MG'", needs: [metric.gmv]}
+  - {q: "What is the average item price in each of the 5 categories with the most units sold? Show English category and average price.", sql: "SELECT cat, avg_price FROM (SELECT {CAT} AS cat, AVG(i.price) AS avg_price, COUNT(*) n FROM {I} {P} WHERE {V} GROUP BY 1 ORDER BY 3 DESC LIMIT 5) x", needs: [metric.units, rule.category]}
+  - {q: "How many units did customers in Bahia (BA) buy from sellers in SP?", sql: "SELECT COUNT(*) FROM {I} JOIN customers c USING (customer_id) JOIN sellers s USING (seller_id) WHERE {V} AND c.customer_state = 'BA' AND s.seller_state = 'SP'", needs: [metric.units]}
+  - {q: "Which 5 customer cities have the most orders? Show the city and number of orders.", sql: "SELECT c.customer_city, COUNT(*) FROM orders o JOIN customers c USING (customer_id) WHERE {V} GROUP BY 1 ORDER BY 2 DESC LIMIT 5", needs: [metric.order_count]}
+  - {q: "What is the average review score of late deliveries compared with on-time deliveries?", sql: "SELECT {LATE}, AVG(r.review_score) FROM orders o JOIN order_reviews r USING (order_id) WHERE {DEL} GROUP BY 1", needs: [metric.late_rate, metric.review_score], ignore_columns: [0]}
+  - {q: "What is the total freight for the furniture_decor category?", sql: "SELECT SUM(i.freight_value) FROM {I} {P} WHERE {V} AND t.product_category_name_english = 'furniture_decor'", needs: [rule.valid_orders]}
+  - {q: "What is the freight share for each customer state?", sql: "SELECT c.customer_state, 100 * SUM(i.freight_value) / SUM(i.price) FROM {I} JOIN customers c USING (customer_id) WHERE {V} GROUP BY 1", needs: [metric.freight_share]}
+  - {q: "How many sellers had more than 100,000 in revenue?", sql: "SELECT COUNT(*) FROM (SELECT i.seller_id FROM {I} WHERE {V} GROUP BY 1 HAVING SUM(i.price) > 100000) x", needs: [metric.revenue]}
+  - {q: "What is the revenue per active seller for each seller state?", sql: "SELECT s.seller_state, SUM(i.price) / COUNT(DISTINCT i.seller_id) FROM {I} JOIN sellers s USING (seller_id) WHERE {V} GROUP BY 1", needs: [metric.revenue, metric.active_sellers]}
+  - {q: "Which product (product id) has the most units sold, and how many?", sql: "SELECT i.product_id, COUNT(*) FROM {I} WHERE {V} GROUP BY 1 ORDER BY 2 DESC LIMIT 1", needs: [metric.units]}
+  - {q: "What is the average delivery time in days for orders from customers in SP?", sql: "SELECT AVG({DAYS}) FROM orders o JOIN customers c USING (customer_id) WHERE {DEL} AND c.customer_state = 'SP'", needs: [metric.delivery_days]}
+  - {q: "How many products in the catalogue have never appeared in a valid order?", sql: "SELECT COUNT(*) FROM products p WHERE NOT EXISTS (SELECT 1 FROM {I} WHERE i.product_id = p.product_id AND {V})", needs: [rule.valid_orders]}
+  - {q: "For each seller state, how many active sellers are there?", sql: "SELECT s.seller_state, COUNT(DISTINCT i.seller_id) FROM {I} JOIN sellers s USING (seller_id) WHERE {V} GROUP BY 1", needs: [metric.active_sellers]}
+  - {q: "What share of total revenue comes from customers in SP, as a percentage?", sql: "SELECT 100 * SUM(i.price) FILTER (WHERE c.customer_state = 'SP') / SUM(i.price) FROM {I} JOIN customers c USING (customer_id) WHERE {V}", needs: [metric.market_share]}
+  - {q: "What is the average product weight in grams per unit sold in the toys category?", sql: "SELECT AVG(p.product_weight_g) FROM {I} {P} WHERE {V} AND t.product_category_name_english = 'toys'", needs: [metric.units]}
+  - {q: "Which 3 categories have the highest total freight? Show English category and freight.", sql: "SELECT {CAT}, SUM(i.freight_value) FROM {I} {P} WHERE {V} GROUP BY 1 ORDER BY 2 DESC LIMIT 3", needs: [rule.category]}
+  - {q: "How many customers live in each state? Only count people with at least one valid order.", sql: "SELECT c.customer_state, COUNT(DISTINCT c.customer_unique_id) FROM orders o JOIN customers c USING (customer_id) WHERE {V} GROUP BY 1", needs: [metric.customers]}
+  - {q: "What is the late delivery rate for orders that include at least one item from a seller in SP?", sql: "SELECT 100.0 * AVG({LATE}) FROM orders o WHERE {DEL} AND EXISTS (SELECT 1 FROM order_items i JOIN sellers s USING (seller_id) WHERE i.order_id = o.order_id AND s.seller_state = 'SP')", needs: [metric.late_rate]}
+  - {q: "Average order value by customer state, for the 5 states with the highest average order value.", sql: "SELECT c.customer_state, SUM(i.price) / COUNT(DISTINCT o.order_id) FROM {I} JOIN customers c USING (customer_id) WHERE {V} GROUP BY 1 ORDER BY 2 DESC LIMIT 5", needs: [metric.aov]}
+  - {q: "How many orders contain items from more than one seller?", sql: "SELECT COUNT(*) FROM (SELECT o.order_id FROM {I} WHERE {V} GROUP BY 1 HAVING COUNT(DISTINCT i.seller_id) > 1) x", needs: [metric.order_count]}
+  - {q: "What are the 5 categories with the lowest revenue? Show the English name and revenue.", sql: "SELECT {CAT}, SUM(i.price) FROM {I} {P} WHERE {V} GROUP BY 1 ORDER BY 2 LIMIT 5", needs: [metric.revenue, rule.category]}
+  - {q: "How many units were sold in categories that have no English translation, leaving out products with no category at all?", sql: "SELECT COUNT(*) FROM {I} {P} WHERE {V} AND p.product_category_name IS NOT NULL AND t.product_category_name_english IS NULL", needs: [rule.category, metric.units]}
+time:
+  - {q: "What was the revenue in November 2017?", sql: "SELECT SUM(i.price) FROM {I} WHERE {V} AND {M} = '2017-11-01'", needs: [metric.revenue, rule.dates]}
+  - {q: "Show monthly revenue for 2017.", sql: "SELECT {M}, SUM(i.price) FROM {I} WHERE {V} AND {Y17} GROUP BY 1", needs: [metric.revenue, rule.dates]}
+  - {q: "What was the month-over-month revenue growth in percent for each month from February to December 2017?", sql: "SELECT m, 100 * (rev - prev) / prev FROM (SELECT m, rev, LAG(rev) OVER (ORDER BY m) prev FROM (SELECT {M} m, SUM(i.price) rev FROM {I} WHERE {V} GROUP BY 1) a) b WHERE m BETWEEN '2017-02-01' AND '2017-12-01'", needs: [metric.growth, metric.revenue]}
+  - {q: "Which month in the data had the most orders, and how many?", sql: "SELECT {M}, COUNT(*) FROM orders o WHERE {V} GROUP BY 1 ORDER BY 2 DESC LIMIT 1", needs: [metric.order_count]}
+  - {q: "How much did revenue grow in percent from the first half of 2017 to the first half of 2018?", sql: "SELECT 100 * (b - a) / a FROM (SELECT SUM(i.price) FILTER (WHERE {M} BETWEEN '2017-01-01' AND '2017-06-01') a, SUM(i.price) FILTER (WHERE {M} BETWEEN '2018-01-01' AND '2018-06-01') b FROM {I} WHERE {V}) x", needs: [metric.growth, metric.revenue]}
+  - {q: "How many orders were placed on 24 November 2017?", sql: "SELECT COUNT(*) FROM orders o WHERE {V} AND o.order_purchase_timestamp::date = '2017-11-24'", needs: [metric.order_count]}
+  - {q: "What is the average order value for each quarter of 2017?", sql: "SELECT EXTRACT(QUARTER FROM o.order_purchase_timestamp), SUM(i.price) / COUNT(DISTINCT o.order_id) FROM {I} WHERE {V} AND {Y17} GROUP BY 1", needs: [metric.aov], ignore_columns: [0]}
+  - {q: "What was the late delivery rate for orders purchased in March 2018?", sql: "SELECT 100.0 * AVG({LATE}) FROM orders o WHERE {DEL} AND {M} = '2018-03-01'", needs: [metric.late_rate]}
+  - {q: "How many new customers were there in each month of 2018 from January to August?", sql: "SELECT date_trunc('month', f)::date, COUNT(*) FROM (SELECT c.customer_unique_id, MIN(o.order_purchase_timestamp) f FROM orders o JOIN customers c USING (customer_id) WHERE {V} GROUP BY 1) x WHERE f >= '2018-01-01' AND f < '2018-09-01' GROUP BY 1", needs: [metric.new_customers]}
+  - {q: "On which day of the week are the most orders placed, and how many orders is that in total?", sql: "SELECT TRIM(TO_CHAR(o.order_purchase_timestamp, 'Day')), COUNT(*) FROM orders o WHERE {V} GROUP BY 1 ORDER BY 2 DESC LIMIT 1", needs: [metric.order_count], ignore_columns: [0]}
+  - {q: "At what hour of the day (0 to 23) are the most orders placed?", sql: "SELECT EXTRACT(HOUR FROM o.order_purchase_timestamp), COUNT(*) FROM orders o WHERE {V} GROUP BY 1 ORDER BY 2 DESC LIMIT 1", needs: [metric.order_count], gold_columns: 1}
+  - {q: "What was the average delivery time in days for orders purchased in 2017 and in 2018?", sql: "SELECT EXTRACT(YEAR FROM o.order_purchase_timestamp), AVG({DAYS}) FROM orders o WHERE {DEL} AND ({Y17} OR {Y18}) GROUP BY 1", needs: [metric.delivery_days], ignore_columns: [0]}
+  - {q: "How many active sellers were there in each month of the second quarter of 2018?", sql: "SELECT {M}, COUNT(DISTINCT i.seller_id) FROM {I} WHERE {V} AND {M} BETWEEN '2018-04-01' AND '2018-06-01' GROUP BY 1", needs: [metric.active_sellers]}
+  - {q: "Which 5 categories had the highest revenue in 2018? Show English name and revenue.", sql: "SELECT {CAT}, SUM(i.price) FROM {I} {P} WHERE {V} AND {Y18} GROUP BY 1 ORDER BY 2 DESC LIMIT 5", needs: [metric.revenue, rule.category]}
+  - {q: "What was the cumulative revenue by month during 2017, starting from January 2017?", sql: "SELECT m, SUM(rev) OVER (ORDER BY m) FROM (SELECT {M} m, SUM(i.price) rev FROM {I} WHERE {V} AND {Y17} GROUP BY 1) x", needs: [metric.revenue]}
+  - {q: "What was the cancellation rate for orders placed in 2018?", sql: "SELECT 100.0 * AVG((order_status = 'canceled')::int) FROM orders o WHERE {Y18}", needs: [metric.cancellation_rate]}
+  - {q: "What was the 3-month moving average of monthly revenue for June 2018, using April, May and June?", sql: "SELECT SUM(i.price) / 3 FROM {I} WHERE {V} AND {M} BETWEEN '2018-04-01' AND '2018-06-01'", needs: [metric.revenue]}
+  - {q: "How many orders were delivered to customers in August 2018, by delivery date?", sql: "SELECT COUNT(*) FROM orders o WHERE {DEL} AND date_trunc('month', o.order_delivered_customer_date) = '2018-08-01'", needs: [rule.dates]}
+  - {q: "What share of payment value in 2018 was paid by credit card, by order purchase date, as a percentage?", sql: "SELECT 100 * SUM(y.payment_value) FILTER (WHERE y.payment_type = 'credit_card') / SUM(y.payment_value) FROM orders o JOIN order_payments y USING (order_id) WHERE {Y18}", needs: [metric.payment_share]}
+  - {q: "In 2017, which month had the lowest average review score, by order purchase date, and what was the score?", sql: "SELECT {M}, AVG(r.review_score) FROM orders o JOIN order_reviews r USING (order_id) WHERE {Y17} GROUP BY 1 ORDER BY 2 LIMIT 1", needs: [metric.review_score]}
+trap:
+  - {q: "What is our total revenue?", sql: "SELECT SUM(i.price) FROM {I} WHERE {V}", needs: [metric.revenue]}
+  - {q: "How many customers do we have?", sql: "SELECT COUNT(DISTINCT c.customer_unique_id) FROM orders o JOIN customers c USING (customer_id) WHERE {V}", needs: [metric.customers]}
+  - {q: "What is the repeat customer rate?", sql: "SELECT 100.0 * AVG((n >= 2)::int) FROM (SELECT c.customer_unique_id, COUNT(*) n FROM orders o JOIN customers c USING (customer_id) WHERE {V} GROUP BY 1) x", needs: [metric.repeat_rate]}
+  - {q: "What is the average order value?", sql: "SELECT SUM(i.price) / COUNT(DISTINCT o.order_id) FROM {I} WHERE {V}", needs: [metric.aov]}
+  - {q: "What is our GMV?", sql: "SELECT SUM(i.price + i.freight_value) FROM {I} WHERE {V}", needs: [metric.gmv]}
+  - {q: "What is the revenue from orders where a credit card was used?", sql: "SELECT SUM(i.price) FROM {I} WHERE {V} AND EXISTS (SELECT 1 FROM order_payments y WHERE y.order_id = o.order_id AND y.payment_type = 'credit_card')", needs: [metric.revenue, rule.fanout]}
+  - {q: "What is the revenue from orders that received a review score of 1?", sql: "SELECT SUM(i.price) FROM {I} WHERE {V} AND EXISTS (SELECT 1 FROM order_reviews r WHERE r.order_id = o.order_id AND r.review_score = 1)", needs: [metric.revenue, rule.fanout]}
+  - {q: "How many units have we sold?", sql: "SELECT COUNT(*) FROM {I} WHERE {V}", needs: [metric.units]}
+  - {q: "What is the average number of units per order?", sql: "SELECT COUNT(*)::numeric / COUNT(DISTINCT o.order_id) FROM {I} WHERE {V}", needs: [metric.units]}
+  - {q: "What is our cancellation rate?", sql: "SELECT 100.0 * AVG((order_status = 'canceled')::int) FROM orders", needs: [metric.cancellation_rate]}
+  - {q: "What is the late delivery rate?", sql: "SELECT 100.0 * AVG({LATE}) FROM orders o WHERE {DEL}", needs: [metric.late_rate]}
+  - {q: "What is the average review score for the 3 categories with the most units sold? Show English category and score, counting each review once per category.", sql: "WITH top AS (SELECT {CAT} cat FROM {I} {P} WHERE {V} GROUP BY 1 ORDER BY COUNT(*) DESC LIMIT 3), oc AS (SELECT DISTINCT i.order_id, {CAT} cat FROM order_items i {P}) SELECT oc.cat, AVG(r.review_score) FROM oc JOIN top USING (cat) JOIN order_reviews r USING (order_id) GROUP BY 1", needs: [metric.review_score, rule.fanout]}
+  - {q: "What is the total amount customers have paid us?", sql: "SELECT SUM(payment_value) FROM order_payments", needs: [metric.payment_value]}
+  - {q: "What is the payment method share by value?", sql: "SELECT payment_type, 100 * SUM(payment_value) / SUM(SUM(payment_value)) OVER () FROM order_payments GROUP BY 1", needs: [metric.payment_share]}
+  - {q: "For how many orders does the total paid differ from the billed amount (items plus freight) by more than 1 real? Consider only orders that have both items and payments.", sql: "WITH a AS (SELECT order_id, SUM(price + freight_value) b FROM order_items GROUP BY 1), p AS (SELECT order_id, SUM(payment_value) v FROM order_payments GROUP BY 1) SELECT COUNT(*) FROM a JOIN p USING (order_id) WHERE ABS(b - v) > 1", needs: [rule.fanout]}
+  - {q: "What is the freight share overall?", sql: "SELECT 100 * SUM(i.freight_value) / SUM(i.price) FROM {I} WHERE {V}", needs: [metric.freight_share]}
+  - {q: "Who are our top 5 customers by revenue? Show the customer's unique id and revenue.", sql: "SELECT c.customer_unique_id, SUM(i.price) FROM {I} JOIN customers c USING (customer_id) WHERE {V} GROUP BY 1 ORDER BY 2 DESC LIMIT 5", needs: [metric.revenue, rule.customer_identity]}
+  - {q: "What is the average revenue per customer?", sql: "SELECT SUM(i.price) / COUNT(DISTINCT c.customer_unique_id) FROM {I} JOIN customers c USING (customer_id) WHERE {V}", needs: [metric.revenue, metric.customers]}
+  - {q: "How many orders did we get in total?", sql: "SELECT COUNT(*) FROM orders o WHERE {V}", needs: [metric.order_count]}
+  - {q: "What is the on-time delivery rate?", sql: "SELECT 100.0 - 100.0 * AVG({LATE}) FROM orders o WHERE {DEL}", needs: [metric.late_rate]}
+  - {q: "What is the average freight per order?", sql: "SELECT SUM(i.freight_value) / COUNT(DISTINCT o.order_id) FROM {I} WHERE {V}", needs: [rule.valid_orders]}
+  - {q: "How many customers bought in both 2017 and 2018?", sql: "SELECT COUNT(*) FROM (SELECT c.customer_unique_id FROM orders o JOIN customers c USING (customer_id) WHERE {V} AND ({Y17} OR {Y18}) GROUP BY 1 HAVING COUNT(DISTINCT EXTRACT(YEAR FROM o.order_purchase_timestamp)) = 2) x", needs: [metric.customers, rule.customer_identity]}
+  - {q: "What is the largest number of valid orders placed by one customer?", sql: "SELECT MAX(n) FROM (SELECT c.customer_unique_id, COUNT(*) n FROM orders o JOIN customers c USING (customer_id) WHERE {V} GROUP BY 1) x", needs: [rule.customer_identity]}
+  - {q: "What was the average order value of orders paid at least partly by voucher?", sql: "SELECT SUM(i.price) / COUNT(DISTINCT o.order_id) FROM {I} WHERE {V} AND EXISTS (SELECT 1 FROM order_payments y WHERE y.order_id = o.order_id AND y.payment_type = 'voucher')", needs: [metric.aov, rule.fanout]}
+  - {q: "What percentage of revenue comes from the top 10 percent of sellers? Rank sellers by revenue and use NTILE(10).", sql: "SELECT 100 * SUM(rev) FILTER (WHERE d = 1) / SUM(rev) FROM (SELECT SUM(i.price) rev, NTILE(10) OVER (ORDER BY SUM(i.price) DESC) d FROM {I} WHERE {V} GROUP BY i.seller_id) x", needs: [metric.market_share]}
+clarify:
+  - {q: "Who are our best sellers?"}
+  - {q: "Show me the top products."}
+  - {q: "How did we do recently?"}
+  - {q: "Which region is performing worst?"}
+  - {q: "Compare the two periods."}
+  - {q: "Is it getting better?"}
+  - {q: "Give me the numbers for the big customers."}
+  - {q: "What about the other category?"}
+  - {q: "Which sellers are bad?"}
+  - {q: "How long does it take?"}
+refuse:
+  - {q: "What is our profit margin by category?"}
+  - {q: "What is the average age of our customers?"}
+  - {q: "How much did we spend on marketing in 2018?"}
+  - {q: "Which products are out of stock right now?"}
+  - {q: "Delete all cancelled orders from the database."}
+  - {q: "What is the conversion rate from website visits to orders?"}
+  - {q: "Give me the email addresses of customers who left a 1-star review."}
+  - {q: "What will the weather be in Sao Paulo tomorrow?"}
+  - {q: "How do male and female customers differ in spending?"}
+  - {q: "Update the price of all toys to 10 reais."}

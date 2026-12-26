@@ -1,0 +1,53 @@
+# Business meaning of the data. The agent searches this; people can review it.
+rules:
+  - id: rule.valid_orders
+    title: Valid orders
+    body: "Unless the question names a status, sales metrics count valid orders only: order_status NOT IN ('canceled','unavailable'). Synonyms: completed sales, real orders, excluding cancellations."
+  - id: rule.fanout
+    title: Never join order_items to order_payments or order_reviews before aggregating
+    body: "orders has many order_items, many order_payments and sometimes many order_reviews. Joining two of these in one query repeats rows and double counts money. Aggregate each to one row per order_id in its own CTE first, then join."
+  - id: rule.customer_identity
+    title: A customer is customer_unique_id
+    body: "customers.customer_id is created again for every order. A real person or buyer is customers.customer_unique_id. Count customers with COUNT(DISTINCT customer_unique_id)."
+  - id: rule.dates
+    title: Which date to use
+    body: "Month, quarter, year and period questions use orders.order_purchase_timestamp unless the question says delivered or reviewed. Data runs from 2016-09 to 2018-10. 2016 is partial and after 2018-08 there are almost no orders. There is no data for today, this month or last year."
+  - id: rule.category
+    title: Product category names in English
+    body: "products.product_category_name is Portuguese. Show COALESCE(t.product_category_name_english, p.product_category_name, 'unknown') with LEFT JOIN category_translation t USING (product_category_name). 610 products have no category."
+  - id: rule.states
+    title: State and city
+    body: "Customer location is customers.customer_state (two letters, SP = Sao Paulo, RJ = Rio de Janeiro, MG = Minas Gerais). Seller location is sellers.seller_state. 'State' alone means customer state."
+  - id: rule.not_available
+    title: Information this database does not have
+    body: "There is no cost, profit, margin, marketing spend, website traffic, customer age, gender, name, email, stock level, returns reason or seller name. Questions that need these cannot be answered."
+metrics:
+  - {id: metric.revenue, title: Revenue, body: "Also called sales, sales value, turnover. SUM(order_items.price) over valid orders. Freight is not included. Do not use payment_value for revenue."}
+  - {id: metric.gmv, title: GMV gross merchandise value, body: "SUM(order_items.price + order_items.freight_value) over valid orders. Includes shipping."}
+  - {id: metric.order_count, title: Number of orders, body: "Order volume. COUNT(DISTINCT orders.order_id) over valid orders."}
+  - {id: metric.aov, title: Average order value AOV, body: "Average basket, average ticket. SUM(order_items.price) / COUNT(DISTINCT order_id) over valid orders that have items. Uses revenue, so freight is not included. Not the average of item prices."}
+  - {id: metric.units, title: Units sold, body: "Items sold, quantity. COUNT(*) of order_items rows over valid orders. order_item_id is a position number, not a quantity; never SUM it."}
+  - {id: metric.customers, title: Number of customers, body: "Buyers, unique customers. COUNT(DISTINCT customers.customer_unique_id) with at least one valid order."}
+  - {id: metric.repeat_rate, title: Repeat customer rate, body: "Returning customers, loyalty. Percentage of customers (customer_unique_id) with 2 or more valid orders, out of all customers with at least 1 valid order."}
+  - {id: metric.new_customers, title: New customers, body: "Customers whose first valid order (MIN of order_purchase_timestamp per customer_unique_id) falls in the period."}
+  - {id: metric.cancellation_rate, title: Cancellation rate, body: "Percentage of ALL orders with order_status = 'canceled'. The denominator is every order, not only valid orders. 'unavailable' is not a cancellation."}
+  - {id: metric.delivery_days, title: Delivery time in days, body: "Shipping speed, how long delivery takes. AVG(EXTRACT(EPOCH FROM order_delivered_customer_date - order_purchase_timestamp)/86400) for order_status = 'delivered' with a delivery date."}
+  - {id: metric.late_rate, title: Late delivery rate, body: "Delayed orders. Percentage of delivered orders where order_delivered_customer_date::date > order_estimated_delivery_date::date. Denominator: order_status = 'delivered' with a delivery date. On-time rate is 100 minus this."}
+  - {id: metric.review_score, title: Average review score, body: "Rating, customer satisfaction. AVG(order_reviews.review_score), 1 to 5, over all reviews. To split by item attributes such as category or seller, first take DISTINCT order_id and attribute so a review counts once per attribute."}
+  - {id: metric.bad_review_rate, title: Bad review rate, body: "Negative reviews, unhappy customers. Percentage of reviews with review_score <= 2."}
+  - {id: metric.freight_share, title: Freight share, body: "Shipping cost burden. 100 * SUM(freight_value) / SUM(price) over valid orders. Relative to price, not to price plus freight."}
+  - {id: metric.payment_value, title: Payment value, body: "Money collected, amount paid. SUM(order_payments.payment_value) over all orders and statuses. Includes freight."}
+  - {id: metric.payment_share, title: Payment method share, body: "Payment mix. Percentage of total payment_value by payment_type over all orders. Types: credit_card, boleto, voucher, debit_card, not_defined."}
+  - {id: metric.installments, title: Average installments, body: "Parcelas, EMI. AVG(payment_installments) for payment_type = 'credit_card' rows only."}
+  - {id: metric.active_sellers, title: Active sellers, body: "Sellers with at least one item in a valid order in the period. COUNT(DISTINCT order_items.seller_id)."}
+  - {id: metric.growth, title: Growth month over month MoM and year over year YoY, body: "100 * (current - previous) / previous. Use LAG over the full monthly series, then filter to the wanted period, so the first month still has a previous value."}
+  - {id: metric.market_share, title: Share of revenue, body: "Contribution percentage. 100 * part revenue / total revenue, both over the same valid orders and period."}
+examples:
+  - id: example.month_revenue
+    title: Example revenue for one month by seller state
+    body: "SELECT s.seller_state, SUM(i.price) AS revenue FROM orders o JOIN order_items i USING (order_id) JOIN sellers s USING (seller_id) WHERE o.order_status NOT IN ('canceled','unavailable') AND o.order_purchase_timestamp >= '2017-03-01' AND o.order_purchase_timestamp < '2017-04-01' GROUP BY 1 ORDER BY 2 DESC"
+  - id: example.preaggregate
+    title: Example combining item totals with payments safely
+    body: "WITH i AS (SELECT order_id, SUM(price + freight_value) AS billed FROM order_items GROUP BY 1), p AS (SELECT order_id, SUM(payment_value) AS paid FROM order_payments GROUP BY 1) SELECT COUNT(*) FROM i JOIN p USING (order_id) WHERE ABS(billed - paid) > 1"
+# How many rows each table has per order. Used by the double-counting check.
+many_per_order: [order_items, order_payments, order_reviews]

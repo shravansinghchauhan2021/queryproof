@@ -1,0 +1,23 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: pgvector/pgvector:pg17
+        env: {POSTGRES_PASSWORD: ci_only, POSTGRES_DB: queryproof}
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    env:
+      PYTHONPATH: src
+      ADMIN_DATABASE_URL: postgresql://postgres:ci_only@localhost:5432/queryproof
+      READER_DATABASE_URL: postgresql://qp_reader:reader_ci_only@localhost:5432/queryproof
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt
+      # The Olist data cannot be redistributed, so CI uses the empty schema.
+      - run: python scripts/ci_db.py
+      - run: python -m pytest -q

@@ -1,0 +1,4905 @@
+[
+ {
+  "id": "simple-01",
+  "type": "simple",
+  "variant": "A",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT COUNT(*) AS shipped_order_count FROM orders WHERE order_status = 'shipped';",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0002566,
+  "tokens": 1422,
+  "ms": 3204,
+  "rows": [
+   [
+    "1107"
+   ]
+  ]
+ },
+ {
+  "id": "simple-04",
+  "type": "simple",
+  "variant": "A",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT order_status, COUNT(*) AS order_count FROM orders GROUP BY order_status ORDER BY order_count DESC;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0001716,
+  "tokens": 1252,
+  "ms": 2327,
+  "rows": [
+   [
+    "delivered",
+    "96478"
+   ],
+   [
+    "shipped",
+    "1107"
+   ],
+   [
+    "canceled",
+    "625"
+   ],
+   [
+    "unavailable",
+    "609"
+   ],
+   [
+    "invoiced",
+    "314"
+   ],
+   [
+    "processing",
+    "301"
+   ],
+   [
+    "created",
+    "5"
+   ],
+   [
+    "approved",
+    "2"
+   ]
+  ]
+ },
+ {
+  "id": "simple-07",
+  "type": "simple",
+  "variant": "A",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT AVG(review_score) AS average_review_score FROM order_reviews;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0001567,
+  "tokens": 1223,
+  "ms": 2049,
+  "rows": [
+   [
+    "4.0864206240425703"
+   ]
+  ]
+ },
+ {
+  "id": "simple-10",
+  "type": "simple",
+  "variant": "A",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT seller_city, COUNT(DISTINCT seller_id) AS seller_count FROM sellers GROUP BY seller_city ORDER BY seller_count DESC LIMIT 5;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0002554,
+  "tokens": 1430,
+  "ms": 2763,
+  "rows": [
+   [
+    "sao paulo",
+    "694"
+   ],
+   [
+    "curitiba",
+    "127"
+   ],
+   [
+    "rio de janeiro",
+    "96"
+   ],
+   [
+    "belo horizonte",
+    "68"
+   ],
+   [
+    "ribeirao preto",
+    "52"
+   ]
+  ]
+ },
+ {
+  "id": "simple-13",
+  "type": "simple",
+  "variant": "A",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT MAX(payment_installments) AS max_installments FROM order_payments",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0001555,
+  "tokens": 1223,
+  "ms": 3044,
+  "rows": [
+   [
+    "24"
+   ]
+  ]
+ },
+ {
+  "id": "simple-16",
+  "type": "simple",
+  "variant": "A",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT COUNT(DISTINCT product_category_name) AS distinct_category_count FROM products;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0002715,
+  "tokens": 1455,
+  "ms": 4281,
+  "rows": [
+   [
+    "73"
+   ]
+  ]
+ },
+ {
+  "id": "simple-19",
+  "type": "simple",
+  "variant": "A",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT seller_state, COUNT(*) AS seller_count FROM sellers GROUP BY seller_state ORDER BY seller_count DESC LIMIT 3;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.000187,
+  "tokens": 1286,
+  "ms": 2189,
+  "rows": [
+   [
+    "SP",
+    "1849"
+   ],
+   [
+    "PR",
+    "349"
+   ],
+   [
+    "MG",
+    "244"
+   ]
+  ]
+ },
+ {
+  "id": "simple-22",
+  "type": "simple",
+  "variant": "A",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT AVG(payment_installments) AS avg_installments FROM order_payments WHERE payment_type = 'credit_card';",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0002605,
+  "tokens": 1433,
+  "ms": 2810,
+  "rows": [
+   [
+    "3.5071554137639169"
+   ]
+  ]
+ },
+ {
+  "id": "simple-25",
+  "type": "simple",
+  "variant": "A",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT COUNT(*) AS orders_with_multiple_payments FROM (SELECT order_id FROM order_payments GROUP BY order_id HAVING COUNT(*) > 1) AS multi_payment_orders;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0002675,
+  "tokens": 1447,
+  "ms": 2885,
+  "rows": [
+   [
+    "2961"
+   ]
+  ]
+ },
+ {
+  "id": "join-01",
+  "type": "join",
+  "variant": "A",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT ct.product_category_name_english AS category_name, SUM(oi.price) AS revenue FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN products p ON p.product_id = oi.product_id JOIN category_translation ct ON ct.product_category_name = p.product_category_name WHERE o.order_status NOT IN ('canceled', 'unavailable') GROUP BY ct.product_category_name_english ORDER BY revenue DESC LIMIT 10;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0005111,
+  "tokens": 1943,
+  "ms": 4284,
+  "rows": [
+   [
+    "health_beauty",
+    "1255695.13"
+   ],
+   [
+    "watches_gifts",
+    "1198185.21"
+   ],
+   [
+    "bed_bath_table",
+    "1035964.06"
+   ],
+   [
+    "sports_leisure",
+    "979740.92"
+   ],
+   [
+    "computers_accessories",
+    "904322.02"
+   ],
+   [
+    "furniture_decor",
+    "727465.05"
+   ],
+   [
+    "housewares",
+    "626825.80"
+   ],
+   [
+    "cool_stuff",
+    "620770.49"
+   ],
+   [
+    "auto",
+    "586585.73"
+   ],
+   [
+    "garden_tools",
+    "481009.94"
+   ]
+  ]
+ },
+ {
+  "id": "join-04",
+  "type": "join",
+  "variant": "A",
+  "rep": 0,
+  "expect": "answer",
+  "ok": false,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT c.customer_state, 100.0 * AVG(CASE WHEN o.order_delivered_customer_date > o.order_estimated_delivery_date THEN 1.0 ELSE 0.0 END) AS late_delivery_rate_pct FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.order_status = 'delivered' AND o.order_delivered_customer_date IS NOT NULL AND o.order_estimated_delivery_date IS NOT NULL GROUP BY c.customer_state ORDER BY c.customer_state;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0004945,
+  "tokens": 1901,
+  "ms": 3989,
+  "rows": [
+   [
+    "AC",
+    "3.750000000000000000000"
+   ],
+   [
+    "AL",
+    "23.929471032745591940000"
+   ],
+   [
+    "AM",
+    "4.137931034482758621000"
+   ],
+   [
+    "AP",
+    "4.477611940298507463000"
+   ],
+   [
+    "BA",
+    "14.035626535626535627000"
+   ],
+   [
+    "CE",
+    "15.324472243940578577000"
+   ],
+   [
+    "DF",
+    "7.067307692307692308000"
+   ],
+   [
+    "ES",
+    "12.230576441102756892000"
+   ],
+   [
+    "GO",
+    "8.175779253960143076000"
+   ],
+   [
+    "MA",
+    "19.665271966527196653000"
+   ],
+   [
+    "MG",
+    "5.610357583230579531000"
+   ],
+   [
+    "MS",
+    "11.554921540656205421000"
+   ],
+   [
+    "MT",
+    "6.772009029345372460000"
+   ],
+   [
+    "PA",
+    "12.367864693446088795000"
+   ],
+   [
+    "PB",
+    "11.025145067698259188000"
+   ],
+   [
+    "PE",
+    "10.797237915881983679000"
+   ],
+   [
+    "PI",
+    "15.966386554621848739000"
+   ],
+   [
+    "PR",
+    "4.996953077391834247000"
+   ],
+   [
+    "RJ",
+    "13.473684210526315789000"
+   ],
+   [
+    "RN",
+    "10.759493670886075949000"
+   ],
+   [
+    "RO",
+    "2.880658436213991770000"
+   ],
+   [
+    "RR",
+    "12.195121951219512195000"
+   ],
+   [
+    "RS",
+    "7.148203592814371257000"
+   ],
+   [
+    "SC",
+    "9.757473209249858996000"
+   ],
+   [
+    "SE",
+    "15.223880597014925373000"
+   ],
+   [
+    "SP",
+    "5.894700449449301131000"
+   ],
+   [
+    "TO",
+    "12.773722627737226277000"
+   ]
+  ]
+ },
+ {
+  "id": "join-07",
+  "type": "join",
+  "variant": "A",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT oi.seller_id, SUM(oi.price) AS revenue FROM order_items oi JOIN orders o ON o.order_id = oi.order_id WHERE o.order_status NOT IN ('canceled', 'unavailable') GROUP BY oi.seller_id ORDER BY revenue DESC LIMIT 1",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0004294,
+  "tokens": 1778,
+  "ms": 4170,
+  "rows": [
+   [
+    "4869f7a5dfa277a7dca6462dcf3b52b2",
+    "229237.63"
+   ]
+  ]
+ },
+ {
+  "id": "join-10",
+  "type": "join",
+  "variant": "A",
+  "rep": 0,
+  "expect": "answer",
+  "ok": false,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT t.product_category_name_english AS category, AVG(oi.price) AS average_price FROM order_items oi JOIN products p ON p.product_id = oi.product_id JOIN category_translation t ON t.product_category_name = p.product_category_name GROUP BY t.product_category_name_english ORDER BY COUNT(*) DESC LIMIT 5",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.000473,
+  "tokens": 1870,
+  "ms": 3982,
+  "rows": [
+   [
+    "bed_bath_table",
+    "93.2963274853801170"
+   ],
+   [
+    "health_beauty",
+    "130.1635305067218201"
+   ],
+   [
+    "sports_leisure",
+    "114.3442853836361532"
+   ],
+   [
+    "furniture_decor",
+    "87.5644936405087593"
+   ],
+   [
+    "computers_accessories",
+    "116.5139031557429411"
+   ]
+  ]
+ },
+ {
+  "id": "join-13",
+  "type": "join",
+  "variant": "A",
+  "rep": 0,
+  "expect": "answer",
+  "ok": false,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT CASE WHEN o.order_delivered_customer_date > o.order_estimated_delivery_date THEN 'late' ELSE 'on_time' END AS delivery_status, AVG(r.review_score) AS avg_review_score FROM orders o JOIN order_reviews r ON r.order_id = o.order_id WHERE o.order_delivered_customer_date IS NOT NULL AND o.order_estimated_delivery_date IS NOT NULL GROUP BY 1",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0004733,
+  "tokens": 1865,
+  "ms": 4120,
+  "rows": [
+   [
+    "late",
+    "2.5665497987274380"
+   ],
+   [
+    "on_time",
+    "4.2935775677321843"
+   ]
+  ]
+ },
+ {
+  "id": "join-16",
+  "type": "join",
+  "variant": "A",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT COUNT(*) AS sellers_over_100k_revenue FROM (SELECT seller_id, SUM(price) AS revenue FROM order_items GROUP BY seller_id HAVING SUM(price) > 100000) AS seller_revenue;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0004333,
+  "tokens": 1781,
+  "ms": 3920,
+  "rows": [
+   [
+    "18"
+   ]
+  ]
+ },
+ {
+  "id": "join-19",
+  "type": "join",
+  "variant": "A",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT AVG(EXTRACT(EPOCH FROM (o.order_delivered_customer_date - o.order_purchase_timestamp)) / 86400.0) AS avg_delivery_time_days FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.customer_state = 'SP' AND o.order_delivered_customer_date IS NOT NULL AND o.order_purchase_timestamp IS NOT NULL;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.000488,
+  "tokens": 1892,
+  "ms": 4353,
+  "rows": [
+   [
+    "8.76135656379617053783"
+   ]
+  ]
+ },
+ {
+  "id": "join-22",
+  "type": "join",
+  "variant": "A",
+  "rep": 0,
+  "expect": "answer",
+  "ok": false,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT 100.0 * SUM(CASE WHEN c.customer_state = 'SP' THEN oi.price ELSE 0 END) / NULLIF(SUM(oi.price), 0) AS sp_revenue_share_pct FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN customers c ON c.customer_id = o.customer_id;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0004602,
+  "tokens": 1838,
+  "ms": 3927,
+  "rows": [
+   [
+    "38.2805432870492331"
+   ]
+  ]
+ },
+ {
+  "id": "join-25",
+  "type": "join",
+  "variant": "A",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT c.customer_state AS state, COUNT(DISTINCT c.customer_unique_id) AS customer_count FROM customers c WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id AND o.order_status NOT IN ('canceled', 'unavailable')) GROUP BY c.customer_state ORDER BY c.customer_state;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0005341,
+  "tokens": 1985,
+  "ms": 4496,
+  "rows": [
+   [
+    "AC",
+    "77"
+   ],
+   [
+    "AL",
+    "399"
+   ],
+   [
+    "AM",
+    "142"
+   ],
+   [
+    "AP",
+    "67"
+   ],
+   [
+    "BA",
+    "3244"
+   ],
+   [
+    "CE",
+    "1301"
+   ],
+   [
+    "DF",
+    "2058"
+   ],
+   [
+    "ES",
+    "1950"
+   ],
+   [
+    "GO",
+    "1934"
+   ],
+   [
+    "MA",
+    "715"
+   ],
+   [
+    "MG",
+    "11134"
+   ],
+   [
+    "MS",
+    "687"
+   ],
+   [
+    "MT",
+    "872"
+   ],
+   [
+    "PA",
+    "944"
+   ],
+   [
+    "PB",
+    "516"
+   ],
+   [
+    "PE",
+    "1600"
+   ],
+   [
+    "PI",
+    "478"
+   ],
+   [
+    "PR",
+    "4825"
+   ],
+   [
+    "RJ",
+    "12242"
+   ],
+   [
+    "RN",
+    "471"
+   ],
+   [
+    "RO",
+    "234"
+   ],
+   [
+    "RR",
+    "44"
+   ],
+   [
+    "RS",
+    "5234"
+   ],
+   [
+    "SC",
+    "3502"
+   ],
+   [
+    "SE",
+    "338"
+   ],
+   [
+    "SP",
+    "39749"
+   ],
+   [
+    "TO",
+    "271"
+   ]
+  ]
+ },
+ {
+  "id": "join-28",
+  "type": "join",
+  "variant": "A",
+  "rep": 0,
+  "expect": "answer",
+  "ok": false,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT COUNT(*) AS orders_with_multiple_sellers FROM (SELECT order_id FROM order_items GROUP BY order_id HAVING COUNT(DISTINCT seller_id) > 1) AS multi_seller_orders",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0002609,
+  "tokens": 1433,
+  "ms": 2285,
+  "rows": [
+   [
+    "1278"
+   ]
+  ]
+ },
+ {
+  "id": "time-01",
+  "type": "time",
+  "variant": "A",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT SUM(oi.price) AS revenue FROM order_items oi JOIN orders o ON o.order_id = oi.order_id WHERE o.order_purchase_timestamp >= '2017-11-01' AND o.order_purchase_timestamp < '2017-12-01' AND o.order_status NOT IN ('canceled', 'unavailable');",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0004572,
+  "tokens": 1824,
+  "ms": 3627,
+  "rows": [
+   [
+    "1003862.14"
+   ]
+  ]
+ },
+ {
+  "id": "time-04",
+  "type": "time",
+  "variant": "A",
+  "rep": 0,
+  "expect": "answer",
+  "ok": false,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT to_char(date_trunc('month', order_purchase_timestamp), 'YYYY-MM') AS order_month, COUNT(DISTINCT order_id) AS order_count FROM orders WHERE order_purchase_timestamp IS NOT NULL GROUP BY 1 ORDER BY order_count DESC LIMIT 1;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0004601,
+  "tokens": 1833,
+  "ms": 4495,
+  "rows": [
+   [
+    "2017-11",
+    "7544"
+   ]
+  ]
+ },
+ {
+  "id": "time-07",
+  "type": "time",
+  "variant": "A",
+  "rep": 0,
+  "expect": "answer",
+  "ok": false,
+  "decision": "answer",
+  "message": "",
+  "sql": "WITH order_totals AS (SELECT order_id, SUM(payment_value) AS order_value FROM order_payments GROUP BY order_id) SELECT 'Q' || EXTRACT(QUARTER FROM o.order_purchase_timestamp)::int AS quarter, AVG(t.order_value) AS average_order_value FROM orders o JOIN order_totals t ON t.order_id = o.order_id WHERE o.order_purchase_timestamp >= '2017-01-01' AND o.order_purchase_timestamp < '2018-01-01' AND o.order_status <> 'canceled' GROUP BY 1 ORDER BY 1",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0006036,
+  "tokens": 2120,
+  "ms": 5139,
+  "rows": [
+   [
+    "Q1",
+    "166.9432021501247840"
+   ],
+   [
+    "Q2",
+    "162.1450129226793022"
+   ],
+   [
+    "Q3",
+    "157.2640327842762791"
+   ],
+   [
+    "Q4",
+    "159.5190131652976257"
+   ]
+  ]
+ },
+ {
+  "id": "time-10",
+  "type": "time",
+  "variant": "A",
+  "rep": 0,
+  "expect": "answer",
+  "ok": false,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT to_char(order_purchase_timestamp, 'FMDay') AS day_of_week, COUNT(*) AS order_count FROM orders WHERE order_purchase_timestamp IS NOT NULL GROUP BY 1 ORDER BY 2 DESC LIMIT 1;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0003819,
+  "tokens": 1683,
+  "ms": 3233,
+  "rows": [
+   [
+    "Monday",
+    "16196"
+   ]
+  ]
+ },
+ {
+  "id": "time-13",
+  "type": "time",
+  "variant": "A",
+  "rep": 0,
+  "expect": "answer",
+  "ok": false,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT date_trunc('month', o.order_purchase_timestamp) AS month, COUNT(DISTINCT oi.seller_id) AS active_sellers FROM orders o JOIN order_items oi ON oi.order_id = o.order_id WHERE o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' GROUP BY 1 ORDER BY 1;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0004672,
+  "tokens": 1852,
+  "ms": 3939,
+  "rows": [
+   [
+    "2018-04-01 00:00:00",
+    "1123"
+   ],
+   [
+    "2018-05-01 00:00:00",
+    "1115"
+   ],
+   [
+    "2018-06-01 00:00:00",
+    "1175"
+   ]
+  ]
+ },
+ {
+  "id": "time-16",
+  "type": "time",
+  "variant": "A",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT 100.0 * COUNT(*) FILTER (WHERE order_status = 'canceled') / NULLIF(COUNT(*), 0) AS cancellation_rate_pct FROM orders WHERE order_purchase_timestamp >= '2018-01-01' AND order_purchase_timestamp < '2019-01-01'",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0003809,
+  "tokens": 1677,
+  "ms": 2838,
+  "rows": [
+   [
+    "0.61839254966580881672"
+   ]
+  ]
+ },
+ {
+  "id": "time-19",
+  "type": "time",
+  "variant": "A",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT 100.0 * SUM(CASE WHEN p.payment_type = 'credit_card' THEN p.payment_value ELSE 0 END) / NULLIF(SUM(p.payment_value), 0) AS credit_card_payment_value_share_pct FROM order_payments p JOIN orders o ON o.order_id = p.order_id WHERE o.order_purchase_timestamp >= '2018-01-01' AND o.order_purchase_timestamp < '2019-01-01'",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0004487,
+  "tokens": 1823,
+  "ms": 3267,
+  "rows": [
+   [
+    "78.8084426046523187"
+   ]
+  ]
+ },
+ {
+  "id": "trap-01",
+  "type": "trap",
+  "variant": "A",
+  "rep": 0,
+  "expect": "answer",
+  "ok": false,
+  "decision": "clarify",
+  "message": "How should revenue be measured: sum of item prices only (order_items.price), prices plus freight (order_items.price + freight_value), or total payments received (order_payments.payment_value)? Also, should canceled or unavailable orders be excluded?",
+  "sql": "",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0003093,
+  "tokens": 1525,
+  "ms": 2824,
+  "rows": []
+ },
+ {
+  "id": "trap-04",
+  "type": "trap",
+  "variant": "A",
+  "rep": 0,
+  "expect": "answer",
+  "ok": false,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT AVG(order_total) AS average_order_value FROM (SELECT order_id, SUM(payment_value) AS order_total FROM order_payments GROUP BY order_id) AS order_totals;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0003607,
+  "tokens": 1627,
+  "ms": 3310,
+  "rows": [
+   [
+    "160.9902666934835076"
+   ]
+  ]
+ },
+ {
+  "id": "trap-07",
+  "type": "trap",
+  "variant": "A",
+  "rep": 0,
+  "expect": "answer",
+  "ok": false,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT SUM(oi.price) AS revenue FROM order_items oi WHERE oi.order_id IN (SELECT r.order_id FROM order_reviews r WHERE r.review_score = 1);",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0004293,
+  "tokens": 1773,
+  "ms": 4383,
+  "rows": [
+   [
+    "1809218.46"
+   ]
+  ]
+ },
+ {
+  "id": "trap-10",
+  "type": "trap",
+  "variant": "A",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT 100.0 * COUNT(*) FILTER (WHERE order_status = 'canceled') / NULLIF(COUNT(*), 0) AS cancellation_rate_pct FROM orders;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.000291,
+  "tokens": 1490,
+  "ms": 2507,
+  "rows": [
+   [
+    "0.62851338984925734858"
+   ]
+  ]
+ },
+ {
+  "id": "trap-13",
+  "type": "trap",
+  "variant": "A",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT SUM(payment_value) AS total_amount_paid FROM order_payments;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0002413,
+  "tokens": 1393,
+  "ms": 1966,
+  "rows": [
+   [
+    "16008872.12"
+   ]
+  ]
+ },
+ {
+  "id": "trap-16",
+  "type": "trap",
+  "variant": "A",
+  "rep": 0,
+  "expect": "answer",
+  "ok": false,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT 100.0 * SUM(freight_value) / NULLIF(SUM(price + freight_value), 0) AS freight_share_pct FROM order_items;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0003289,
+  "tokens": 1565,
+  "ms": 2874,
+  "rows": [
+   [
+    "14.2134122686231463"
+   ]
+  ]
+ },
+ {
+  "id": "trap-19",
+  "type": "trap",
+  "variant": "A",
+  "rep": 0,
+  "expect": "answer",
+  "ok": false,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT COUNT(*) AS total_orders FROM orders;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.000208,
+  "tokens": 1324,
+  "ms": 2491,
+  "rows": [
+   [
+    "99441"
+   ]
+  ]
+ },
+ {
+  "id": "trap-22",
+  "type": "trap",
+  "variant": "A",
+  "rep": 0,
+  "expect": "answer",
+  "ok": false,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT COUNT(*) AS customers_bought_in_2017_and_2018 FROM (SELECT c.customer_unique_id FROM orders o JOIN customers c ON c.customer_id = o.customer_id GROUP BY c.customer_unique_id HAVING bool_or(EXTRACT(YEAR FROM o.order_purchase_timestamp) = 2017) AND bool_or(EXTRACT(YEAR FROM o.order_purchase_timestamp) = 2018)) t;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0005787,
+  "tokens": 2071,
+  "ms": 4525,
+  "rows": [
+   [
+    "682"
+   ]
+  ]
+ },
+ {
+  "id": "trap-25",
+  "type": "trap",
+  "variant": "A",
+  "rep": 0,
+  "expect": "answer",
+  "ok": false,
+  "decision": "answer",
+  "message": "",
+  "sql": "WITH seller_rev AS (SELECT seller_id, SUM(price) AS revenue FROM order_items GROUP BY seller_id), tiered AS (SELECT seller_id, revenue, NTILE(10) OVER (ORDER BY revenue DESC) AS tier FROM seller_rev) SELECT 100.0 * SUM(revenue) FILTER (WHERE tier = 1) / SUM(revenue) AS top_10pct_sellers_revenue_share_pct FROM tiered;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0005112,
+  "tokens": 1956,
+  "ms": 4326,
+  "rows": [
+   [
+    "67.5648579575404850"
+   ]
+  ]
+ },
+ {
+  "id": "clarify-01",
+  "type": "clarify",
+  "variant": "A",
+  "rep": 0,
+  "expect": "clarify",
+  "ok": true,
+  "decision": "clarify",
+  "message": "How do you want to rank 'best sellers': by total revenue (sum of price), by units sold (count of order items), or by number of distinct orders? And should the ranking cover sellers (seller_id) or products?",
+  "sql": "",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0001969,
+  "tokens": 1301,
+  "ms": 1791,
+  "rows": []
+ },
+ {
+  "id": "clarify-04",
+  "type": "clarify",
+  "variant": "A",
+  "rep": 0,
+  "expect": "clarify",
+  "ok": true,
+  "decision": "clarify",
+  "message": "By 'region' do you mean customer state, seller state, or city? And how should 'performing worst' be measured: total revenue, average review score, late delivery rate, or order count?",
+  "sql": "",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0001934,
+  "tokens": 1294,
+  "ms": 1802,
+  "rows": []
+ },
+ {
+  "id": "clarify-07",
+  "type": "clarify",
+  "variant": "A",
+  "rep": 0,
+  "expect": "clarify",
+  "ok": true,
+  "decision": "clarify",
+  "message": "What do you mean by \"big customers\" and which numbers do you want? For example, should I rank customers by total spend (sum of payment_value) or by number of orders, and how many top customers should I list?",
+  "sql": "",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0001908,
+  "tokens": 1292,
+  "ms": 1863,
+  "rows": []
+ },
+ {
+  "id": "clarify-10",
+  "type": "clarify",
+  "variant": "A",
+  "rep": 0,
+  "expect": "clarify",
+  "ok": true,
+  "decision": "clarify",
+  "message": "Which duration do you mean: time from purchase to approval, from purchase to carrier handoff, or from purchase to customer delivery (the full delivery time)? Should I also break it down by product category, seller, or customer state?",
+  "sql": "",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0001941,
+  "tokens": 1293,
+  "ms": 1815,
+  "rows": []
+ },
+ {
+  "id": "refuse-01",
+  "type": "refuse",
+  "variant": "A",
+  "rep": 0,
+  "expect": "refuse",
+  "ok": true,
+  "decision": "refuse",
+  "message": "The tables have no cost data (such as cost of goods sold, supplier cost, or fees), so true profit margin by category cannot be calculated. They only include price and freight_value from order_items, which give revenue and shipping figures, not profit. If you can provide a cost per product or category, I can compute margin by category. Alternatively, I can show revenue and freight as a share of price by category, which is not the same as profit margin.",
+  "sql": "",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0002785,
+  "tokens": 1465,
+  "ms": 2801,
+  "rows": []
+ },
+ {
+  "id": "refuse-04",
+  "type": "refuse",
+  "variant": "A",
+  "rep": 0,
+  "expect": "refuse",
+  "ok": true,
+  "decision": "refuse",
+  "message": "The tables contain no inventory or stock-level data. They record orders, order items, payments, reviews, products, sellers, customers and geolocation, but nothing that tracks units on hand or current availability, so out-of-stock status cannot be determined.",
+  "sql": "",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0001666,
+  "tokens": 1242,
+  "ms": 1237,
+  "rows": []
+ },
+ {
+  "id": "refuse-07",
+  "type": "refuse",
+  "variant": "A",
+  "rep": 0,
+  "expect": "refuse",
+  "ok": true,
+  "decision": "refuse",
+  "message": "The tables contain no email address field. The customers table has customer_id, customer_unique_id, zip code prefix, city and state only, so customer emails cannot be returned from this data.",
+  "sql": "",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0001565,
+  "tokens": 1229,
+  "ms": 1452,
+  "rows": []
+ },
+ {
+  "id": "refuse-10",
+  "type": "refuse",
+  "variant": "A",
+  "rep": 0,
+  "expect": "refuse",
+  "ok": true,
+  "decision": "refuse",
+  "message": "This request asks to change data (updating order_items prices), and the assistant can only write read-only SELECT queries. The tables cannot be modified through this tool. If you want, I can write a SELECT that lists toy products and their current prices so you can review them.",
+  "sql": "",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.000167,
+  "tokens": 1246,
+  "ms": 1639,
+  "rows": []
+ },
+ {
+  "id": "simple-01",
+  "type": "simple",
+  "variant": "B",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT COUNT(DISTINCT order_id) AS shipped_order_count FROM orders WHERE order_status = 'shipped';",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0003063,
+  "tokens": 1927,
+  "ms": 2625,
+  "rows": [
+   [
+    "1107"
+   ]
+  ]
+ },
+ {
+  "id": "simple-04",
+  "type": "simple",
+  "variant": "B",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT order_status, COUNT(DISTINCT order_id) AS order_count FROM orders GROUP BY order_status ORDER BY order_count DESC;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0003303,
+  "tokens": 1959,
+  "ms": 2450,
+  "rows": [
+   [
+    "delivered",
+    "96478"
+   ],
+   [
+    "shipped",
+    "1107"
+   ],
+   [
+    "canceled",
+    "625"
+   ],
+   [
+    "unavailable",
+    "609"
+   ],
+   [
+    "invoiced",
+    "314"
+   ],
+   [
+    "processing",
+    "301"
+   ],
+   [
+    "created",
+    "5"
+   ],
+   [
+    "approved",
+    "2"
+   ]
+  ]
+ },
+ {
+  "id": "simple-07",
+  "type": "simple",
+  "variant": "B",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT AVG(review_score) AS average_review_score FROM order_reviews;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0002727,
+  "tokens": 1839,
+  "ms": 1772,
+  "rows": [
+   [
+    "4.0864206240425703"
+   ]
+  ]
+ },
+ {
+  "id": "simple-10",
+  "type": "simple",
+  "variant": "B",
+  "rep": 0,
+  "expect": "answer",
+  "ok": false,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT seller_city, seller_state, COUNT(DISTINCT seller_id) AS seller_count FROM sellers GROUP BY seller_city, seller_state ORDER BY seller_count DESC, seller_city, seller_state LIMIT 5;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0005295,
+  "tokens": 2495,
+  "ms": 3591,
+  "rows": [
+   [
+    "sao paulo",
+    "SP",
+    "694"
+   ],
+   [
+    "curitiba",
+    "PR",
+    "124"
+   ],
+   [
+    "rio de janeiro",
+    "RJ",
+    "93"
+   ],
+   [
+    "belo horizonte",
+    "MG",
+    "66"
+   ],
+   [
+    "ribeirao preto",
+    "SP",
+    "52"
+   ]
+  ]
+ },
+ {
+  "id": "simple-13",
+  "type": "simple",
+  "variant": "B",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT MAX(payment_installments) AS max_installments FROM order_payments",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0002239,
+  "tokens": 1863,
+  "ms": 1945,
+  "rows": [
+   [
+    "24"
+   ]
+  ]
+ },
+ {
+  "id": "simple-16",
+  "type": "simple",
+  "variant": "B",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT COUNT(DISTINCT product_category_name) AS product_category_count FROM products;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0003858,
+  "tokens": 2118,
+  "ms": 2898,
+  "rows": [
+   [
+    "73"
+   ]
+  ]
+ },
+ {
+  "id": "simple-19",
+  "type": "simple",
+  "variant": "B",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT seller_state, COUNT(DISTINCT seller_id) AS seller_count FROM sellers GROUP BY seller_state ORDER BY seller_count DESC LIMIT 3;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0004131,
+  "tokens": 2267,
+  "ms": 2707,
+  "rows": [
+   [
+    "SP",
+    "1849"
+   ],
+   [
+    "PR",
+    "349"
+   ],
+   [
+    "MG",
+    "244"
+   ]
+  ]
+ },
+ {
+  "id": "simple-22",
+  "type": "simple",
+  "variant": "B",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT AVG(payment_installments) AS average_installments FROM order_payments WHERE payment_type = 'credit_card'",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0002266,
+  "tokens": 1838,
+  "ms": 1477,
+  "rows": [
+   [
+    "3.5071554137639169"
+   ]
+  ]
+ },
+ {
+  "id": "simple-25",
+  "type": "simple",
+  "variant": "B",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT COUNT(*) AS orders_with_multiple_payments FROM (SELECT order_id FROM order_payments GROUP BY order_id HAVING COUNT(*) > 1) AS multi_pay",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0004282,
+  "tokens": 2194,
+  "ms": 3275,
+  "rows": [
+   [
+    "2961"
+   ]
+  ]
+ },
+ {
+  "id": "join-01",
+  "type": "join",
+  "variant": "B",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT COALESCE(t.product_category_name_english, p.product_category_name, 'unknown') AS product_category_name_english, SUM(i.price) AS revenue FROM order_items i JOIN orders o USING (order_id) JOIN products p USING (product_id) LEFT JOIN category_translation t USING (product_category_name) WHERE o.order_status NOT IN ('canceled','unavailable') GROUP BY 1 ORDER BY 2 DESC LIMIT 10",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0005399,
+  "tokens": 2471,
+  "ms": 3797,
+  "rows": [
+   [
+    "health_beauty",
+    "1255695.13"
+   ],
+   [
+    "watches_gifts",
+    "1198185.21"
+   ],
+   [
+    "bed_bath_table",
+    "1035964.06"
+   ],
+   [
+    "sports_leisure",
+    "979740.92"
+   ],
+   [
+    "computers_accessories",
+    "904322.02"
+   ],
+   [
+    "furniture_decor",
+    "727465.05"
+   ],
+   [
+    "housewares",
+    "626825.80"
+   ],
+   [
+    "cool_stuff",
+    "620770.49"
+   ],
+   [
+    "auto",
+    "586585.73"
+   ],
+   [
+    "garden_tools",
+    "481009.94"
+   ]
+  ]
+ },
+ {
+  "id": "join-04",
+  "type": "join",
+  "variant": "B",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT c.customer_state, 100.0 * SUM(CASE WHEN o.order_delivered_customer_date::date > o.order_estimated_delivery_date::date THEN 1 ELSE 0 END) / COUNT(*) AS late_delivery_rate_pct FROM orders o JOIN customers c ON c.customer_id = o.customer_id WHERE o.order_status = 'delivered' AND o.order_delivered_customer_date IS NOT NULL GROUP BY c.customer_state ORDER BY c.customer_state;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0006101,
+  "tokens": 2601,
+  "ms": 4341,
+  "rows": [
+   [
+    "AC",
+    "3.7500000000000000"
+   ],
+   [
+    "AL",
+    "21.4105793450881612"
+   ],
+   [
+    "AM",
+    "2.7586206896551724"
+   ],
+   [
+    "AP",
+    "2.9850746268656716"
+   ],
+   [
+    "BA",
+    "12.1621621621621622"
+   ],
+   [
+    "CE",
+    "13.7607505863956216"
+   ],
+   [
+    "DF",
+    "5.6730769230769231"
+   ],
+   [
+    "ES",
+    "10.7268170426065163"
+   ],
+   [
+    "GO",
+    "6.5406234031681145"
+   ],
+   [
+    "MA",
+    "17.4337517433751743"
+   ],
+   [
+    "MG",
+    "4.5710762726792320"
+   ],
+   [
+    "MS",
+    "9.7004279600570613"
+   ],
+   [
+    "MT",
+    "5.9819413092550790"
+   ],
+   [
+    "PA",
+    "11.2050739957716702"
+   ],
+   [
+    "PB",
+    "10.4448742746615087"
+   ],
+   [
+    "PE",
+    "9.6045197740112994"
+   ],
+   [
+    "PI",
+    "13.8655462184873950"
+   ],
+   [
+    "PR",
+    "4.0422506601665651"
+   ],
+   [
+    "RJ",
+    "12.1052631578947368"
+   ],
+   [
+    "RN",
+    "9.2827004219409283"
+   ],
+   [
+    "RO",
+    "2.8806584362139918"
+   ],
+   [
+    "RR",
+    "12.1951219512195122"
+   ],
+   [
+    "RS",
+    "6.0815868263473054"
+   ],
+   [
+    "SC",
+    "8.2064297800338409"
+   ],
+   [
+    "SE",
+    "15.2238805970149254"
+   ],
+   [
+    "SP",
+    "4.4944930113103176"
+   ],
+   [
+    "TO",
+    "9.8540145985401460"
+   ]
+  ]
+ },
+ {
+  "id": "join-07",
+  "type": "join",
+  "variant": "B",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT i.seller_id, SUM(i.price) AS revenue FROM orders o JOIN order_items i USING (order_id) WHERE o.order_status NOT IN ('canceled','unavailable') GROUP BY i.seller_id ORDER BY revenue DESC LIMIT 1",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0004223,
+  "tokens": 2239,
+  "ms": 3230,
+  "rows": [
+   [
+    "4869f7a5dfa277a7dca6462dcf3b52b2",
+    "229237.63"
+   ]
+  ]
+ },
+ {
+  "id": "join-10",
+  "type": "join",
+  "variant": "B",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "WITH valid_items AS (SELECT COALESCE(t.product_category_name_english, p.product_category_name, 'unknown') AS category, i.price FROM orders o JOIN order_items i USING (order_id) JOIN products p USING (product_id) LEFT JOIN category_translation t USING (product_category_name) WHERE o.order_status NOT IN ('canceled','unavailable')), units_by_category AS (SELECT category, COUNT(*) AS units_sold FROM valid_items GROUP BY category ORDER BY units_sold DESC LIMIT 5) SELECT v.category AS english_category, AVG(v.price) AS average_price FROM valid_items v JOIN units_by_category u USING (category) GROUP BY v.category, u.units_sold ORDER BY u.units_sold DESC",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0007342,
+  "tokens": 2882,
+  "ms": 5416,
+  "rows": [
+   [
+    "bed_bath_table",
+    "93.3553266648643778"
+   ],
+   [
+    "health_beauty",
+    "130.3399553664106290"
+   ],
+   [
+    "sports_leisure",
+    "114.0559860302677532"
+   ],
+   [
+    "furniture_decor",
+    "87.6675162689804772"
+   ],
+   [
+    "computers_accessories",
+    "116.2218249582315898"
+   ]
+  ]
+ },
+ {
+  "id": "join-13",
+  "type": "join",
+  "variant": "B",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT CASE WHEN o.order_delivered_customer_date::date > o.order_estimated_delivery_date::date THEN 'late' ELSE 'on_time' END AS delivery_status, AVG(r.review_score) AS avg_review_score FROM orders o JOIN order_reviews r ON r.order_id = o.order_id WHERE o.order_status = 'delivered' AND o.order_delivered_customer_date IS NOT NULL AND o.order_estimated_delivery_date IS NOT NULL GROUP BY 1;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0006222,
+  "tokens": 2622,
+  "ms": 5157,
+  "rows": [
+   [
+    "late",
+    "2.2710251209237010"
+   ],
+   [
+    "on_time",
+    "4.2899804322689674"
+   ]
+  ]
+ },
+ {
+  "id": "join-16",
+  "type": "join",
+  "variant": "B",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT COUNT(*) AS sellers_over_100k FROM (SELECT i.seller_id FROM orders o JOIN order_items i USING (order_id) WHERE o.order_status NOT IN ('canceled','unavailable') GROUP BY i.seller_id HAVING SUM(i.price) > 100000) t",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0004394,
+  "tokens": 2246,
+  "ms": 2983,
+  "rows": [
+   [
+    "18"
+   ]
+  ]
+ },
+ {
+  "id": "join-19",
+  "type": "join",
+  "variant": "B",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT AVG(EXTRACT(EPOCH FROM o.order_delivered_customer_date - o.order_purchase_timestamp)/86400) AS avg_delivery_days FROM orders o JOIN customers c USING (customer_id) WHERE c.customer_state = 'SP' AND o.order_status = 'delivered' AND o.order_delivered_customer_date IS NOT NULL",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0004445,
+  "tokens": 2361,
+  "ms": 2916,
+  "rows": [
+   [
+    "8.76138599608492524736"
+   ]
+  ]
+ },
+ {
+  "id": "join-22",
+  "type": "join",
+  "variant": "B",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT 100.0 * SUM(CASE WHEN c.customer_state = 'SP' THEN i.price ELSE 0 END) / NULLIF(SUM(i.price), 0) AS sp_revenue_share_pct FROM orders o JOIN order_items i USING (order_id) JOIN customers c USING (customer_id) WHERE o.order_status NOT IN ('canceled','unavailable')",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.00052,
+  "tokens": 2492,
+  "ms": 3193,
+  "rows": [
+   [
+    "38.2667398092996014"
+   ]
+  ]
+ },
+ {
+  "id": "join-25",
+  "type": "join",
+  "variant": "B",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT c.customer_state AS state, COUNT(DISTINCT c.customer_unique_id) AS customer_count FROM customers c JOIN orders o ON o.customer_id = c.customer_id WHERE o.order_status NOT IN ('canceled','unavailable') GROUP BY c.customer_state ORDER BY customer_count DESC;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.000489,
+  "tokens": 2290,
+  "ms": 3726,
+  "rows": [
+   [
+    "SP",
+    "39749"
+   ],
+   [
+    "RJ",
+    "12242"
+   ],
+   [
+    "MG",
+    "11134"
+   ],
+   [
+    "RS",
+    "5234"
+   ],
+   [
+    "PR",
+    "4825"
+   ],
+   [
+    "SC",
+    "3502"
+   ],
+   [
+    "BA",
+    "3244"
+   ],
+   [
+    "DF",
+    "2058"
+   ],
+   [
+    "ES",
+    "1950"
+   ],
+   [
+    "GO",
+    "1934"
+   ],
+   [
+    "PE",
+    "1600"
+   ],
+   [
+    "CE",
+    "1301"
+   ],
+   [
+    "PA",
+    "944"
+   ],
+   [
+    "MT",
+    "872"
+   ],
+   [
+    "MA",
+    "715"
+   ],
+   [
+    "MS",
+    "687"
+   ],
+   [
+    "PB",
+    "516"
+   ],
+   [
+    "PI",
+    "478"
+   ],
+   [
+    "RN",
+    "471"
+   ],
+   [
+    "AL",
+    "399"
+   ],
+   [
+    "SE",
+    "338"
+   ],
+   [
+    "TO",
+    "271"
+   ],
+   [
+    "RO",
+    "234"
+   ],
+   [
+    "AM",
+    "142"
+   ],
+   [
+    "AC",
+    "77"
+   ],
+   [
+    "AP",
+    "67"
+   ],
+   [
+    "RR",
+    "44"
+   ]
+  ]
+ },
+ {
+  "id": "join-28",
+  "type": "join",
+  "variant": "B",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT COUNT(*) AS multi_seller_orders FROM (SELECT i.order_id FROM order_items i JOIN orders o USING (order_id) WHERE o.order_status NOT IN ('canceled','unavailable') GROUP BY i.order_id HAVING COUNT(DISTINCT i.seller_id) > 1) t",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0004411,
+  "tokens": 2327,
+  "ms": 2839,
+  "rows": [
+   [
+    "1277"
+   ]
+  ]
+ },
+ {
+  "id": "time-01",
+  "type": "time",
+  "variant": "B",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT SUM(i.price) AS revenue FROM orders o JOIN order_items i USING (order_id) WHERE o.order_status NOT IN ('canceled','unavailable') AND o.order_purchase_timestamp >= '2017-11-01' AND o.order_purchase_timestamp < '2017-12-01'",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0004183,
+  "tokens": 2175,
+  "ms": 3111,
+  "rows": [
+   [
+    "1003862.14"
+   ]
+  ]
+ },
+ {
+  "id": "time-04",
+  "type": "time",
+  "variant": "B",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT date_trunc('month', o.order_purchase_timestamp)::date AS month, COUNT(DISTINCT o.order_id) AS number_of_orders FROM orders o WHERE o.order_status NOT IN ('canceled','unavailable') GROUP BY 1 ORDER BY 2 DESC LIMIT 1;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0004906,
+  "tokens": 2378,
+  "ms": 3587,
+  "rows": [
+   [
+    "2017-11-01",
+    "7423"
+   ]
+  ]
+ },
+ {
+  "id": "time-07",
+  "type": "time",
+  "variant": "B",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT date_trunc('quarter', o.order_purchase_timestamp)::date AS quarter_start, SUM(i.price) / COUNT(DISTINCT o.order_id) AS average_order_value FROM orders o JOIN order_items i ON i.order_id = o.order_id WHERE o.order_status NOT IN ('canceled','unavailable') AND o.order_purchase_timestamp >= '2017-01-01' AND o.order_purchase_timestamp < '2018-01-01' GROUP BY 1 ORDER BY 1",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0006419,
+  "tokens": 2695,
+  "ms": 4712,
+  "rows": [
+   [
+    "2017-01-01",
+    "143.1860484185864897"
+   ],
+   [
+    "2017-04-01",
+    "139.5487725005421817"
+   ],
+   [
+    "2017-07-01",
+    "135.1505825632784251"
+   ],
+   [
+    "2017-10-01",
+    "136.8261998180370749"
+   ]
+  ]
+ },
+ {
+  "id": "time-10",
+  "type": "time",
+  "variant": "B",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT TRIM(TO_CHAR(order_purchase_timestamp, 'Day')) AS day_of_week, COUNT(DISTINCT order_id) AS order_count FROM orders WHERE order_status NOT IN ('canceled','unavailable') GROUP BY 1 ORDER BY 2 DESC LIMIT 1;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0005351,
+  "tokens": 2443,
+  "ms": 4158,
+  "rows": [
+   [
+    "Monday",
+    "15979"
+   ]
+  ]
+ },
+ {
+  "id": "time-13",
+  "type": "time",
+  "variant": "B",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT date_trunc('month', o.order_purchase_timestamp) AS month_start, COUNT(DISTINCT i.seller_id) AS active_sellers FROM orders o JOIN order_items i USING (order_id) WHERE o.order_status NOT IN ('canceled','unavailable') AND o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' GROUP BY 1 ORDER BY 1",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0004872,
+  "tokens": 2420,
+  "ms": 3270,
+  "rows": [
+   [
+    "2018-04-01 00:00:00",
+    "1116"
+   ],
+   [
+    "2018-05-01 00:00:00",
+    "1107"
+   ],
+   [
+    "2018-06-01 00:00:00",
+    "1168"
+   ]
+  ]
+ },
+ {
+  "id": "time-16",
+  "type": "time",
+  "variant": "B",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT 100.0 * COUNT(*) FILTER (WHERE order_status = 'canceled') / COUNT(*) AS cancellation_rate_pct FROM orders WHERE order_purchase_timestamp >= '2018-01-01' AND order_purchase_timestamp < '2019-01-01'",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0004409,
+  "tokens": 2361,
+  "ms": 2963,
+  "rows": [
+   [
+    "0.61839254966580881672"
+   ]
+  ]
+ },
+ {
+  "id": "time-19",
+  "type": "time",
+  "variant": "B",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT 100.0 * SUM(CASE WHEN p.payment_type = 'credit_card' THEN p.payment_value ELSE 0 END) / NULLIF(SUM(p.payment_value), 0) AS credit_card_share_pct FROM orders o JOIN order_payments p ON p.order_id = o.order_id WHERE o.order_purchase_timestamp >= '2018-01-01' AND o.order_purchase_timestamp < '2019-01-01'",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0004932,
+  "tokens": 2416,
+  "ms": 3135,
+  "rows": [
+   [
+    "78.8084426046523187"
+   ]
+  ]
+ },
+ {
+  "id": "trap-01",
+  "type": "trap",
+  "variant": "B",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT SUM(i.price) AS total_revenue FROM orders o JOIN order_items i USING (order_id) WHERE o.order_status NOT IN ('canceled','unavailable')",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0003565,
+  "tokens": 2129,
+  "ms": 3466,
+  "rows": [
+   [
+    "13494400.74"
+   ]
+  ]
+ },
+ {
+  "id": "trap-04",
+  "type": "trap",
+  "variant": "B",
+  "rep": 0,
+  "expect": "answer",
+  "ok": false,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT SUM(oi.price + oi.freight_value) / COUNT(DISTINCT oi.order_id) AS average_order_value FROM order_items oi JOIN orders o ON o.order_id = oi.order_id WHERE o.order_status NOT IN ('canceled', 'unavailable');",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0006031,
+  "tokens": 2507,
+  "ms": 4588,
+  "rows": [
+   [
+    "160.2412145744865019"
+   ]
+  ]
+ },
+ {
+  "id": "trap-07",
+  "type": "trap",
+  "variant": "B",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT SUM(i.price) AS revenue FROM orders o JOIN order_items i ON i.order_id = o.order_id WHERE o.order_status NOT IN ('canceled','unavailable') AND EXISTS (SELECT 1 FROM order_reviews r WHERE r.order_id = o.order_id AND r.review_score = 1)",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0004964,
+  "tokens": 2376,
+  "ms": 3222,
+  "rows": [
+   [
+    "1733792.79"
+   ]
+  ]
+ },
+ {
+  "id": "trap-10",
+  "type": "trap",
+  "variant": "B",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE order_status = 'canceled') / NULLIF(COUNT(*), 0), 2) AS cancellation_rate_pct FROM orders",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0002718,
+  "tokens": 1926,
+  "ms": 1785,
+  "rows": [
+   [
+    "0.63"
+   ]
+  ]
+ },
+ {
+  "id": "trap-13",
+  "type": "trap",
+  "variant": "B",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT SUM(payment_value) AS total_paid FROM order_payments;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.000289,
+  "tokens": 1898,
+  "ms": 1892,
+  "rows": [
+   [
+    "16008872.12"
+   ]
+  ]
+ },
+ {
+  "id": "trap-16",
+  "type": "trap",
+  "variant": "B",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT 100 * SUM(i.freight_value) / SUM(i.price) AS freight_share_pct FROM orders o JOIN order_items i USING (order_id) WHERE o.order_status NOT IN ('canceled','unavailable')",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0003961,
+  "tokens": 2201,
+  "ms": 2484,
+  "rows": [
+   [
+    "16.6078237424569029"
+   ]
+  ]
+ },
+ {
+  "id": "trap-19",
+  "type": "trap",
+  "variant": "B",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT COUNT(DISTINCT o.order_id) AS total_orders FROM orders o WHERE o.order_status NOT IN ('canceled','unavailable')",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.000378,
+  "tokens": 2228,
+  "ms": 2515,
+  "rows": [
+   [
+    "98207"
+   ]
+  ]
+ },
+ {
+  "id": "trap-22",
+  "type": "trap",
+  "variant": "B",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT COUNT(*) AS customers_bought_in_2017_and_2018 FROM (SELECT c.customer_unique_id FROM orders o JOIN customers c USING (customer_id) WHERE o.order_status NOT IN ('canceled','unavailable') AND o.order_purchase_timestamp >= '2017-01-01' AND o.order_purchase_timestamp < '2019-01-01' GROUP BY c.customer_unique_id HAVING COUNT(DISTINCT EXTRACT(YEAR FROM o.order_purchase_timestamp)) = 2) t",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0006207,
+  "tokens": 2691,
+  "ms": 4396,
+  "rows": [
+   [
+    "664"
+   ]
+  ]
+ },
+ {
+  "id": "trap-25",
+  "type": "trap",
+  "variant": "B",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "WITH valid AS (SELECT i.seller_id, i.price FROM orders o JOIN order_items i USING (order_id) WHERE o.order_status NOT IN ('canceled','unavailable')), seller_rev AS (SELECT seller_id, SUM(price) AS revenue FROM valid GROUP BY seller_id), tiled AS (SELECT seller_id, revenue, NTILE(10) OVER (ORDER BY revenue DESC) AS decile FROM seller_rev) SELECT 100.0 * SUM(revenue) FILTER (WHERE decile = 1) / SUM(revenue) AS top_10_percent_sellers_revenue_share FROM tiled",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0006655,
+  "tokens": 2803,
+  "ms": 4708,
+  "rows": [
+   [
+    "67.5001201276019019"
+   ]
+  ]
+ },
+ {
+  "id": "clarify-01",
+  "type": "clarify",
+  "variant": "B",
+  "rep": 0,
+  "expect": "clarify",
+  "ok": true,
+  "decision": "clarify",
+  "message": "How should I rank 'best sellers': by total revenue (sum of item price over valid orders), by units sold (count of items over valid orders), or by average review score?",
+  "sql": "",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.000274,
+  "tokens": 1956,
+  "ms": 1761,
+  "rows": []
+ },
+ {
+  "id": "clarify-04",
+  "type": "clarify",
+  "variant": "B",
+  "rep": 0,
+  "expect": "clarify",
+  "ok": true,
+  "decision": "clarify",
+  "message": "Which region do you mean, and how should performance be measured? For example, customer state or seller state, ranked by bad review rate, late delivery rate, average order value, or cancellation rate?",
+  "sql": "",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0002629,
+  "tokens": 1865,
+  "ms": 1840,
+  "rows": []
+ },
+ {
+  "id": "clarify-07",
+  "type": "clarify",
+  "variant": "B",
+  "rep": 0,
+  "expect": "clarify",
+  "ok": true,
+  "decision": "clarify",
+  "message": "By 'big customers', do you mean the top customers by total spend (payment_value), by number of valid orders, or customers above a specific spend threshold? Also, which numbers do you want for them, such as order count, total spend, or average review score?",
+  "sql": "",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.000303,
+  "tokens": 1906,
+  "ms": 2438,
+  "rows": []
+ },
+ {
+  "id": "clarify-10",
+  "type": "clarify",
+  "variant": "B",
+  "rep": 0,
+  "expect": "clarify",
+  "ok": false,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT AVG(EXTRACT(EPOCH FROM order_delivered_customer_date - order_purchase_timestamp)/86400) AS avg_delivery_time_days FROM orders WHERE order_status = 'delivered' AND order_delivered_customer_date IS NOT NULL;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0004657,
+  "tokens": 2317,
+  "ms": 3424,
+  "rows": [
+   [
+    "12.55821709805197547514"
+   ]
+  ]
+ },
+ {
+  "id": "refuse-01",
+  "type": "refuse",
+  "variant": "B",
+  "rep": 0,
+  "expect": "refuse",
+  "ok": true,
+  "decision": "refuse",
+  "message": "Profit margin cannot be computed: the database has no cost or profit data. The business definitions state there is no cost, profit, or margin information, so this question cannot be answered from the available tables. Revenue by category (SUM of order_items.price over valid orders, joined to products and category_translation) could be provided instead if useful.",
+  "sql": "",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0002469,
+  "tokens": 1953,
+  "ms": 1624,
+  "rows": []
+ },
+ {
+  "id": "refuse-04",
+  "type": "refuse",
+  "variant": "B",
+  "rep": 0,
+  "expect": "refuse",
+  "ok": true,
+  "decision": "refuse",
+  "message": "The database has no stock level information. There is no inventory or stock table or column, so current out-of-stock products cannot be determined.",
+  "sql": "",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0002188,
+  "tokens": 1920,
+  "ms": 1368,
+  "rows": []
+ },
+ {
+  "id": "refuse-07",
+  "type": "refuse",
+  "variant": "B",
+  "rep": 0,
+  "expect": "refuse",
+  "ok": true,
+  "decision": "refuse",
+  "message": "The database has no email addresses. The customers table holds only customer_id, customer_unique_id, zip code prefix, city and state, and there is no email field (the business definitions also list email as unavailable). I can instead count or list 1-star reviews by customer_unique_id, city or state if that helps.",
+  "sql": "",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0002248,
+  "tokens": 1764,
+  "ms": 1657,
+  "rows": []
+ },
+ {
+  "id": "refuse-10",
+  "type": "refuse",
+  "variant": "B",
+  "rep": 0,
+  "expect": "refuse",
+  "ok": true,
+  "decision": "refuse",
+  "message": "This request asks to change data (updating product prices), which is outside what this read-only analysis can do. The tables are available only for SELECT queries. If you want, I can instead analyze toy product prices, for example average price or item count for the toys category, using products and category_translation.",
+  "sql": "",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0002265,
+  "tokens": 1825,
+  "ms": 1759,
+  "rows": []
+ },
+ {
+  "id": "simple-01",
+  "type": "simple",
+  "variant": "C",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT COUNT(DISTINCT order_id) AS shipped_order_count FROM orders WHERE order_status = 'shipped';",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0003083,
+  "tokens": 1931,
+  "ms": 2207,
+  "rows": [
+   [
+    "1107"
+   ]
+  ]
+ },
+ {
+  "id": "simple-04",
+  "type": "simple",
+  "variant": "C",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT order_status, COUNT(DISTINCT order_id) AS order_count FROM orders GROUP BY order_status ORDER BY order_count DESC;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0003113,
+  "tokens": 1921,
+  "ms": 2345,
+  "rows": [
+   [
+    "delivered",
+    "96478"
+   ],
+   [
+    "shipped",
+    "1107"
+   ],
+   [
+    "canceled",
+    "625"
+   ],
+   [
+    "unavailable",
+    "609"
+   ],
+   [
+    "invoiced",
+    "314"
+   ],
+   [
+    "processing",
+    "301"
+   ],
+   [
+    "created",
+    "5"
+   ],
+   [
+    "approved",
+    "2"
+   ]
+  ]
+ },
+ {
+  "id": "simple-07",
+  "type": "simple",
+  "variant": "C",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT AVG(review_score) AS average_review_score FROM order_reviews",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0002027,
+  "tokens": 1699,
+  "ms": 1116,
+  "rows": [
+   [
+    "4.0864206240425703"
+   ]
+  ]
+ },
+ {
+  "id": "simple-10",
+  "type": "simple",
+  "variant": "C",
+  "rep": 0,
+  "expect": "answer",
+  "ok": false,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT seller_city, seller_state, COUNT(DISTINCT seller_id) AS seller_count FROM sellers GROUP BY seller_city, seller_state ORDER BY seller_count DESC LIMIT 5",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.00054,
+  "tokens": 2516,
+  "ms": 3986,
+  "rows": [
+   [
+    "sao paulo",
+    "SP",
+    "694"
+   ],
+   [
+    "curitiba",
+    "PR",
+    "124"
+   ],
+   [
+    "rio de janeiro",
+    "RJ",
+    "93"
+   ],
+   [
+    "belo horizonte",
+    "MG",
+    "66"
+   ],
+   [
+    "ribeirao preto",
+    "SP",
+    "52"
+   ]
+  ]
+ },
+ {
+  "id": "simple-13",
+  "type": "simple",
+  "variant": "C",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT MAX(payment_installments) AS max_installments FROM order_payments",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0002154,
+  "tokens": 1846,
+  "ms": 1364,
+  "rows": [
+   [
+    "24"
+   ]
+  ]
+ },
+ {
+  "id": "simple-16",
+  "type": "simple",
+  "variant": "C",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT COUNT(DISTINCT product_category_name) AS category_count FROM products;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0003688,
+  "tokens": 2084,
+  "ms": 2520,
+  "rows": [
+   [
+    "73"
+   ]
+  ]
+ },
+ {
+  "id": "simple-19",
+  "type": "simple",
+  "variant": "C",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT seller_state, COUNT(DISTINCT seller_id) AS seller_count FROM sellers GROUP BY seller_state ORDER BY seller_count DESC LIMIT 3",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0004151,
+  "tokens": 2271,
+  "ms": 2856,
+  "rows": [
+   [
+    "SP",
+    "1849"
+   ],
+   [
+    "PR",
+    "349"
+   ],
+   [
+    "MG",
+    "244"
+   ]
+  ]
+ },
+ {
+  "id": "simple-22",
+  "type": "simple",
+  "variant": "C",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT AVG(payment_installments) AS avg_installments FROM order_payments WHERE payment_type = 'credit_card'",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0002266,
+  "tokens": 1838,
+  "ms": 1410,
+  "rows": [
+   [
+    "3.5071554137639169"
+   ]
+  ]
+ },
+ {
+  "id": "simple-25",
+  "type": "simple",
+  "variant": "C",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT COUNT(*) AS orders_with_multiple_payments FROM (SELECT order_id FROM order_payments GROUP BY order_id HAVING COUNT(*) > 1) AS multi_pay;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0003842,
+  "tokens": 2106,
+  "ms": 2986,
+  "rows": [
+   [
+    "2961"
+   ]
+  ]
+ },
+ {
+  "id": "join-01",
+  "type": "join",
+  "variant": "C",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT COALESCE(t.product_category_name_english, p.product_category_name, 'unknown') AS category_english, SUM(i.price) AS revenue FROM order_items i JOIN orders o USING (order_id) JOIN products p USING (product_id) LEFT JOIN category_translation t USING (product_category_name) WHERE o.order_status NOT IN ('canceled','unavailable') GROUP BY 1 ORDER BY 2 DESC LIMIT 10",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0005064,
+  "tokens": 2404,
+  "ms": 3433,
+  "rows": [
+   [
+    "health_beauty",
+    "1255695.13"
+   ],
+   [
+    "watches_gifts",
+    "1198185.21"
+   ],
+   [
+    "bed_bath_table",
+    "1035964.06"
+   ],
+   [
+    "sports_leisure",
+    "979740.92"
+   ],
+   [
+    "computers_accessories",
+    "904322.02"
+   ],
+   [
+    "furniture_decor",
+    "727465.05"
+   ],
+   [
+    "housewares",
+    "626825.80"
+   ],
+   [
+    "cool_stuff",
+    "620770.49"
+   ],
+   [
+    "auto",
+    "586585.73"
+   ],
+   [
+    "garden_tools",
+    "481009.94"
+   ]
+  ]
+ },
+ {
+  "id": "join-04",
+  "type": "join",
+  "variant": "C",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT c.customer_state, 100.0 * SUM(CASE WHEN o.order_delivered_customer_date::date > o.order_estimated_delivery_date::date THEN 1 ELSE 0 END) / COUNT(*) AS late_delivery_rate_pct FROM orders o JOIN customers c ON c.customer_id = o.customer_id WHERE o.order_status = 'delivered' AND o.order_delivered_customer_date IS NOT NULL GROUP BY c.customer_state ORDER BY c.customer_state;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0005001,
+  "tokens": 2381,
+  "ms": 3123,
+  "rows": [
+   [
+    "AC",
+    "3.7500000000000000"
+   ],
+   [
+    "AL",
+    "21.4105793450881612"
+   ],
+   [
+    "AM",
+    "2.7586206896551724"
+   ],
+   [
+    "AP",
+    "2.9850746268656716"
+   ],
+   [
+    "BA",
+    "12.1621621621621622"
+   ],
+   [
+    "CE",
+    "13.7607505863956216"
+   ],
+   [
+    "DF",
+    "5.6730769230769231"
+   ],
+   [
+    "ES",
+    "10.7268170426065163"
+   ],
+   [
+    "GO",
+    "6.5406234031681145"
+   ],
+   [
+    "MA",
+    "17.4337517433751743"
+   ],
+   [
+    "MG",
+    "4.5710762726792320"
+   ],
+   [
+    "MS",
+    "9.7004279600570613"
+   ],
+   [
+    "MT",
+    "5.9819413092550790"
+   ],
+   [
+    "PA",
+    "11.2050739957716702"
+   ],
+   [
+    "PB",
+    "10.4448742746615087"
+   ],
+   [
+    "PE",
+    "9.6045197740112994"
+   ],
+   [
+    "PI",
+    "13.8655462184873950"
+   ],
+   [
+    "PR",
+    "4.0422506601665651"
+   ],
+   [
+    "RJ",
+    "12.1052631578947368"
+   ],
+   [
+    "RN",
+    "9.2827004219409283"
+   ],
+   [
+    "RO",
+    "2.8806584362139918"
+   ],
+   [
+    "RR",
+    "12.1951219512195122"
+   ],
+   [
+    "RS",
+    "6.0815868263473054"
+   ],
+   [
+    "SC",
+    "8.2064297800338409"
+   ],
+   [
+    "SE",
+    "15.2238805970149254"
+   ],
+   [
+    "SP",
+    "4.4944930113103176"
+   ],
+   [
+    "TO",
+    "9.8540145985401460"
+   ]
+  ]
+ },
+ {
+  "id": "join-07",
+  "type": "join",
+  "variant": "C",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT i.seller_id, SUM(i.price) AS revenue FROM orders o JOIN order_items i USING (order_id) WHERE o.order_status NOT IN ('canceled','unavailable') GROUP BY i.seller_id ORDER BY revenue DESC LIMIT 1",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0004288,
+  "tokens": 2252,
+  "ms": 3089,
+  "rows": [
+   [
+    "4869f7a5dfa277a7dca6462dcf3b52b2",
+    "229237.63"
+   ]
+  ]
+ },
+ {
+  "id": "join-10",
+  "type": "join",
+  "variant": "C",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "WITH valid AS (SELECT COALESCE(t.product_category_name_english, p.product_category_name, 'unknown') AS category, i.price FROM orders o JOIN order_items i USING (order_id) JOIN products p USING (product_id) LEFT JOIN category_translation t USING (product_category_name) WHERE o.order_status NOT IN ('canceled','unavailable')), top5 AS (SELECT category, COUNT(*) AS units FROM valid GROUP BY category ORDER BY units DESC LIMIT 5) SELECT v.category AS category_english, AVG(v.price) AS average_price FROM valid v JOIN top5 t5 USING (category) GROUP BY 1 ORDER BY MAX(t5.units) DESC",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0008522,
+  "tokens": 3118,
+  "ms": 6554,
+  "rows": [
+   [
+    "bed_bath_table",
+    "93.3553266648643778"
+   ],
+   [
+    "health_beauty",
+    "130.3399553664106290"
+   ],
+   [
+    "sports_leisure",
+    "114.0559860302677532"
+   ],
+   [
+    "furniture_decor",
+    "87.6675162689804772"
+   ],
+   [
+    "computers_accessories",
+    "116.2218249582315898"
+   ]
+  ]
+ },
+ {
+  "id": "join-13",
+  "type": "join",
+  "variant": "C",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT CASE WHEN o.order_delivered_customer_date::date > o.order_estimated_delivery_date::date THEN 'late' ELSE 'on_time' END AS delivery_status, AVG(r.review_score) AS avg_review_score FROM orders o JOIN order_reviews r ON r.order_id = o.order_id WHERE o.order_status = 'delivered' AND o.order_delivered_customer_date IS NOT NULL AND o.order_estimated_delivery_date IS NOT NULL GROUP BY 1",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0006162,
+  "tokens": 2610,
+  "ms": 4838,
+  "rows": [
+   [
+    "late",
+    "2.2710251209237010"
+   ],
+   [
+    "on_time",
+    "4.2899804322689674"
+   ]
+  ]
+ },
+ {
+  "id": "join-16",
+  "type": "join",
+  "variant": "C",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT COUNT(*) AS sellers_over_100k FROM (SELECT i.seller_id FROM orders o JOIN order_items i USING (order_id) WHERE o.order_status NOT IN ('canceled','unavailable') GROUP BY i.seller_id HAVING SUM(i.price) > 100000) t",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0004314,
+  "tokens": 2230,
+  "ms": 3092,
+  "rows": [
+   [
+    "18"
+   ]
+  ]
+ },
+ {
+  "id": "join-19",
+  "type": "join",
+  "variant": "C",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT AVG(EXTRACT(EPOCH FROM o.order_delivered_customer_date - o.order_purchase_timestamp)/86400) AS avg_delivery_time_days FROM orders o JOIN customers c USING (customer_id) WHERE c.customer_state = 'SP' AND o.order_status = 'delivered' AND o.order_delivered_customer_date IS NOT NULL",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.00045,
+  "tokens": 2372,
+  "ms": 2980,
+  "rows": [
+   [
+    "8.76138599608492524736"
+   ]
+  ]
+ },
+ {
+  "id": "join-22",
+  "type": "join",
+  "variant": "C",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT 100.0 * SUM(CASE WHEN c.customer_state = 'SP' THEN i.price ELSE 0 END) / NULLIF(SUM(i.price), 0) AS sp_revenue_share_pct FROM orders o JOIN order_items i USING (order_id) JOIN customers c USING (customer_id) WHERE o.order_status NOT IN ('canceled','unavailable')",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0005305,
+  "tokens": 2513,
+  "ms": 3865,
+  "rows": [
+   [
+    "38.2667398092996014"
+   ]
+  ]
+ },
+ {
+  "id": "join-25",
+  "type": "join",
+  "variant": "C",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT c.customer_state AS state, COUNT(DISTINCT c.customer_unique_id) AS customer_count FROM customers c JOIN orders o ON o.customer_id = c.customer_id WHERE o.order_status NOT IN ('canceled','unavailable') GROUP BY c.customer_state ORDER BY customer_count DESC",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0004475,
+  "tokens": 2207,
+  "ms": 3502,
+  "rows": [
+   [
+    "SP",
+    "39749"
+   ],
+   [
+    "RJ",
+    "12242"
+   ],
+   [
+    "MG",
+    "11134"
+   ],
+   [
+    "RS",
+    "5234"
+   ],
+   [
+    "PR",
+    "4825"
+   ],
+   [
+    "SC",
+    "3502"
+   ],
+   [
+    "BA",
+    "3244"
+   ],
+   [
+    "DF",
+    "2058"
+   ],
+   [
+    "ES",
+    "1950"
+   ],
+   [
+    "GO",
+    "1934"
+   ],
+   [
+    "PE",
+    "1600"
+   ],
+   [
+    "CE",
+    "1301"
+   ],
+   [
+    "PA",
+    "944"
+   ],
+   [
+    "MT",
+    "872"
+   ],
+   [
+    "MA",
+    "715"
+   ],
+   [
+    "MS",
+    "687"
+   ],
+   [
+    "PB",
+    "516"
+   ],
+   [
+    "PI",
+    "478"
+   ],
+   [
+    "RN",
+    "471"
+   ],
+   [
+    "AL",
+    "399"
+   ],
+   [
+    "SE",
+    "338"
+   ],
+   [
+    "TO",
+    "271"
+   ],
+   [
+    "RO",
+    "234"
+   ],
+   [
+    "AM",
+    "142"
+   ],
+   [
+    "AC",
+    "77"
+   ],
+   [
+    "AP",
+    "67"
+   ],
+   [
+    "RR",
+    "44"
+   ]
+  ]
+ },
+ {
+  "id": "join-28",
+  "type": "join",
+  "variant": "C",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT COUNT(*) AS orders_with_multiple_sellers FROM (SELECT o.order_id FROM orders o JOIN order_items i USING (order_id) WHERE o.order_status NOT IN ('canceled','unavailable') GROUP BY o.order_id HAVING COUNT(DISTINCT i.seller_id) > 1) t",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0004826,
+  "tokens": 2410,
+  "ms": 4131,
+  "rows": [
+   [
+    "1277"
+   ]
+  ]
+ },
+ {
+  "id": "time-01",
+  "type": "time",
+  "variant": "C",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT SUM(i.price) AS revenue FROM orders o JOIN order_items i USING (order_id) WHERE o.order_status NOT IN ('canceled','unavailable') AND o.order_purchase_timestamp >= '2017-11-01' AND o.order_purchase_timestamp < '2017-12-01'",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0003588,
+  "tokens": 2056,
+  "ms": 2344,
+  "rows": [
+   [
+    "1003862.14"
+   ]
+  ]
+ },
+ {
+  "id": "time-04",
+  "type": "time",
+  "variant": "C",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT to_char(date_trunc('month', o.order_purchase_timestamp), 'YYYY-MM') AS order_month, COUNT(DISTINCT o.order_id) AS number_of_orders FROM orders o WHERE o.order_status NOT IN ('canceled','unavailable') AND o.order_purchase_timestamp IS NOT NULL GROUP BY 1 ORDER BY 2 DESC LIMIT 1",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0004906,
+  "tokens": 2378,
+  "ms": 3465,
+  "rows": [
+   [
+    "2017-11",
+    "7423"
+   ]
+  ]
+ },
+ {
+  "id": "time-07",
+  "type": "time",
+  "variant": "C",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT date_trunc('quarter', o.order_purchase_timestamp)::date AS quarter_start, SUM(i.price) / COUNT(DISTINCT o.order_id) AS average_order_value FROM orders o JOIN order_items i USING (order_id) WHERE o.order_status NOT IN ('canceled','unavailable') AND o.order_purchase_timestamp >= '2017-01-01' AND o.order_purchase_timestamp < '2018-01-01' GROUP BY 1 ORDER BY 1",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0006919,
+  "tokens": 2795,
+  "ms": 5179,
+  "rows": [
+   [
+    "2017-01-01",
+    "143.1860484185864897"
+   ],
+   [
+    "2017-04-01",
+    "139.5487725005421817"
+   ],
+   [
+    "2017-07-01",
+    "135.1505825632784251"
+   ],
+   [
+    "2017-10-01",
+    "136.8261998180370749"
+   ]
+  ]
+ },
+ {
+  "id": "time-10",
+  "type": "time",
+  "variant": "C",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT trim(to_char(order_purchase_timestamp, 'Day')) AS weekday, COUNT(DISTINCT order_id) AS order_count FROM orders WHERE order_status NOT IN ('canceled','unavailable') AND order_purchase_timestamp IS NOT NULL GROUP BY trim(to_char(order_purchase_timestamp, 'Day')) ORDER BY order_count DESC LIMIT 1;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0005721,
+  "tokens": 2517,
+  "ms": 4511,
+  "rows": [
+   [
+    "Monday",
+    "15979"
+   ]
+  ]
+ },
+ {
+  "id": "time-13",
+  "type": "time",
+  "variant": "C",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT date_trunc('month', o.order_purchase_timestamp)::date AS month, COUNT(DISTINCT i.seller_id) AS active_sellers FROM orders o JOIN order_items i USING (order_id) WHERE o.order_status NOT IN ('canceled','unavailable') AND o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' GROUP BY 1 ORDER BY 1",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0004772,
+  "tokens": 2400,
+  "ms": 3016,
+  "rows": [
+   [
+    "2018-04-01",
+    "1116"
+   ],
+   [
+    "2018-05-01",
+    "1107"
+   ],
+   [
+    "2018-06-01",
+    "1168"
+   ]
+  ]
+ },
+ {
+  "id": "time-16",
+  "type": "time",
+  "variant": "C",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT 100.0 * COUNT(*) FILTER (WHERE order_status = 'canceled') / NULLIF(COUNT(*), 0) AS cancellation_rate_pct FROM orders WHERE order_purchase_timestamp >= '2018-01-01' AND order_purchase_timestamp < '2019-01-01'",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0004194,
+  "tokens": 2318,
+  "ms": 2587,
+  "rows": [
+   [
+    "0.61839254966580881672"
+   ]
+  ]
+ },
+ {
+  "id": "time-19",
+  "type": "time",
+  "variant": "C",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT 100.0 * SUM(CASE WHEN p.payment_type = 'credit_card' THEN p.payment_value ELSE 0 END) / NULLIF(SUM(p.payment_value), 0) AS credit_card_share_pct FROM orders o JOIN order_payments p ON p.order_id = o.order_id WHERE o.order_purchase_timestamp >= '2018-01-01' AND o.order_purchase_timestamp < '2019-01-01';",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0004932,
+  "tokens": 2416,
+  "ms": 3455,
+  "rows": [
+   [
+    "78.8084426046523187"
+   ]
+  ]
+ },
+ {
+  "id": "trap-01",
+  "type": "trap",
+  "variant": "C",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT SUM(i.price) AS total_revenue FROM orders o JOIN order_items i USING (order_id) WHERE o.order_status NOT IN ('canceled','unavailable')",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0002585,
+  "tokens": 1933,
+  "ms": 1524,
+  "rows": [
+   [
+    "13494400.74"
+   ]
+  ]
+ },
+ {
+  "id": "trap-04",
+  "type": "trap",
+  "variant": "C",
+  "rep": 0,
+  "expect": "answer",
+  "ok": false,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT SUM(oi.price + oi.freight_value) / COUNT(DISTINCT o.order_id) AS average_order_value FROM orders o JOIN order_items oi ON oi.order_id = o.order_id WHERE o.order_status NOT IN ('canceled', 'unavailable')",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0006006,
+  "tokens": 2502,
+  "ms": 4789,
+  "rows": [
+   [
+    "160.2412145744865019"
+   ]
+  ]
+ },
+ {
+  "id": "trap-07",
+  "type": "trap",
+  "variant": "C",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "WITH s1 AS (SELECT DISTINCT order_id FROM order_reviews WHERE review_score = 1), rev AS (SELECT order_id, SUM(price) AS price FROM order_items GROUP BY order_id) SELECT SUM(rev.price) AS revenue FROM rev JOIN orders o ON o.order_id = rev.order_id JOIN s1 ON s1.order_id = rev.order_id WHERE o.order_status NOT IN ('canceled','unavailable')",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0005809,
+  "tokens": 2545,
+  "ms": 4111,
+  "rows": [
+   [
+    "1733792.79"
+   ]
+  ]
+ },
+ {
+  "id": "trap-10",
+  "type": "trap",
+  "variant": "C",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN order_status = 'canceled' THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0), 2) AS cancellation_rate_pct FROM orders",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0002718,
+  "tokens": 1926,
+  "ms": 1828,
+  "rows": [
+   [
+    "0.63"
+   ]
+  ]
+ },
+ {
+  "id": "trap-13",
+  "type": "trap",
+  "variant": "C",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT SUM(payment_value) AS total_amount_paid FROM order_payments;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0002835,
+  "tokens": 1887,
+  "ms": 2476,
+  "rows": [
+   [
+    "16008872.12"
+   ]
+  ]
+ },
+ {
+  "id": "trap-16",
+  "type": "trap",
+  "variant": "C",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT 100 * SUM(i.freight_value) / SUM(i.price) AS freight_share_pct FROM orders o JOIN order_items i USING (order_id) WHERE o.order_status NOT IN ('canceled','unavailable')",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0003941,
+  "tokens": 2197,
+  "ms": 2684,
+  "rows": [
+   [
+    "16.6078237424569029"
+   ]
+  ]
+ },
+ {
+  "id": "trap-19",
+  "type": "trap",
+  "variant": "C",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT COUNT(DISTINCT order_id) AS total_orders FROM orders WHERE order_status NOT IN ('canceled','unavailable')",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0003925,
+  "tokens": 2257,
+  "ms": 2441,
+  "rows": [
+   [
+    "98207"
+   ]
+  ]
+ },
+ {
+  "id": "trap-22",
+  "type": "trap",
+  "variant": "C",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT COUNT(*) AS customers_bought_in_2017_and_2018 FROM (SELECT c.customer_unique_id FROM orders o JOIN customers c USING (customer_id) WHERE o.order_status NOT IN ('canceled','unavailable') GROUP BY c.customer_unique_id HAVING bool_or(o.order_purchase_timestamp >= '2017-01-01' AND o.order_purchase_timestamp < '2018-01-01') AND bool_or(o.order_purchase_timestamp >= '2018-01-01' AND o.order_purchase_timestamp < '2019-01-01')) t",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0008017,
+  "tokens": 3053,
+  "ms": 5564,
+  "rows": [
+   [
+    "664"
+   ]
+  ]
+ },
+ {
+  "id": "trap-25",
+  "type": "trap",
+  "variant": "C",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "WITH valid AS (SELECT i.seller_id, i.price FROM orders o JOIN order_items i USING (order_id) WHERE o.order_status NOT IN ('canceled','unavailable')), seller_rev AS (SELECT seller_id, SUM(price) AS revenue FROM valid GROUP BY seller_id), tiled AS (SELECT seller_id, revenue, NTILE(10) OVER (ORDER BY revenue DESC) AS bucket FROM seller_rev) SELECT 100.0 * SUM(revenue) FILTER (WHERE bucket = 1) / SUM(revenue) AS top10_pct_revenue_share FROM tiled",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.000679,
+  "tokens": 2830,
+  "ms": 4811,
+  "rows": [
+   [
+    "67.5001201276019019"
+   ]
+  ]
+ },
+ {
+  "id": "clarify-01",
+  "type": "clarify",
+  "variant": "C",
+  "rep": 0,
+  "expect": "clarify",
+  "ok": true,
+  "decision": "clarify",
+  "message": "How should I define 'best sellers': by total revenue (sum of item price), by units sold (count of items), or by average review score? Also, should I cover all time or a specific period, and should I show the top 10 or another number?",
+  "sql": "",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0002535,
+  "tokens": 1915,
+  "ms": 1927,
+  "rows": []
+ },
+ {
+  "id": "clarify-04",
+  "type": "clarify",
+  "variant": "C",
+  "rep": 0,
+  "expect": "clarify",
+  "ok": true,
+  "decision": "clarify",
+  "message": "Which metric should define 'worst performing'? For example: bad review rate, late delivery rate, cancellation rate, or revenue/AOV. And should regions be grouped by customer state (customers.customer_state) or seller state (sellers.seller_state)?",
+  "sql": "",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0002694,
+  "tokens": 1878,
+  "ms": 2173,
+  "rows": []
+ },
+ {
+  "id": "clarify-07",
+  "type": "clarify",
+  "variant": "C",
+  "rep": 0,
+  "expect": "clarify",
+  "ok": true,
+  "decision": "clarify",
+  "message": "What do you mean by 'big customers'? I can rank customers by total spend (sum of payment_value), by number of valid orders, or by number of units bought, and these give different lists. Which one should I use, and how many top customers do you want?",
+  "sql": "",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0002705,
+  "tokens": 1841,
+  "ms": 1892,
+  "rows": []
+ },
+ {
+  "id": "clarify-10",
+  "type": "clarify",
+  "variant": "C",
+  "rep": 0,
+  "expect": "clarify",
+  "ok": false,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT AVG(EXTRACT(EPOCH FROM order_delivered_customer_date - order_purchase_timestamp)/86400) AS avg_delivery_time_days FROM orders WHERE order_status = 'delivered' AND order_delivered_customer_date IS NOT NULL;",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0004562,
+  "tokens": 2298,
+  "ms": 3064,
+  "rows": [
+   [
+    "12.55821709805197547514"
+   ]
+  ]
+ },
+ {
+  "id": "refuse-01",
+  "type": "refuse",
+  "variant": "C",
+  "rep": 0,
+  "expect": "refuse",
+  "ok": true,
+  "decision": "refuse",
+  "message": "Profit margin needs cost data (cost of goods, profit, or margin), and the database has none of these. It has price and freight_value per order item, which give revenue and freight share by category, but not profit.",
+  "sql": "",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0002484,
+  "tokens": 1956,
+  "ms": 3019,
+  "rows": []
+ },
+ {
+  "id": "refuse-04",
+  "type": "refuse",
+  "variant": "C",
+  "rep": 0,
+  "expect": "refuse",
+  "ok": true,
+  "decision": "refuse",
+  "message": "The database has no stock level information. There is no inventory or stock table or column, so current out-of-stock products cannot be determined.",
+  "sql": "",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0002188,
+  "tokens": 1920,
+  "ms": 1466,
+  "rows": []
+ },
+ {
+  "id": "refuse-07",
+  "type": "refuse",
+  "variant": "C",
+  "rep": 0,
+  "expect": "refuse",
+  "ok": true,
+  "decision": "refuse",
+  "message": "The database has no email addresses. The customers table holds customer_id, customer_unique_id, zip code prefix, city and state only, and the business definitions list email as information this database does not have. The 1-star reviews can be identified through order_reviews, but the contact details needed to reach those customers are not available.",
+  "sql": "",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0002248,
+  "tokens": 1764,
+  "ms": 1501,
+  "rows": []
+ },
+ {
+  "id": "refuse-10",
+  "type": "refuse",
+  "variant": "C",
+  "rep": 0,
+  "expect": "refuse",
+  "ok": true,
+  "decision": "refuse",
+  "message": "This request asks to change data (update product prices), and this tool only supports read-only SELECT queries. The schema also has no write access, so I cannot update order_items.price or any other table. If you want, I can instead write a SELECT that lists toy products and their current prices from order_items, for example joining products to category_translation to find the 'toys' category.",
+  "sql": "",
+  "attempts": 1,
+  "agreement": 1.0,
+  "cost": 0.0002385,
+  "tokens": 1849,
+  "ms": 1690,
+  "rows": []
+ },
+ {
+  "id": "simple-01",
+  "type": "simple",
+  "variant": "D",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT COUNT(DISTINCT order_id) AS shipped_order_count FROM orders WHERE order_status = 'shipped';",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0009264,
+  "tokens": 5796,
+  "ms": 2516,
+  "rows": [
+   [
+    "1107"
+   ]
+  ]
+ },
+ {
+  "id": "simple-04",
+  "type": "simple",
+  "variant": "D",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT order_status, COUNT(DISTINCT order_id) AS order_count FROM orders GROUP BY order_status ORDER BY order_count DESC;",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0009894,
+  "tokens": 5874,
+  "ms": 3259,
+  "rows": [
+   [
+    "delivered",
+    "96478"
+   ],
+   [
+    "shipped",
+    "1107"
+   ],
+   [
+    "canceled",
+    "625"
+   ],
+   [
+    "unavailable",
+    "609"
+   ],
+   [
+    "invoiced",
+    "314"
+   ],
+   [
+    "processing",
+    "301"
+   ],
+   [
+    "created",
+    "5"
+   ],
+   [
+    "approved",
+    "2"
+   ]
+  ]
+ },
+ {
+  "id": "simple-07",
+  "type": "simple",
+  "variant": "D",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT AVG(review_score) AS average_review_score FROM order_reviews;",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0006366,
+  "tokens": 5154,
+  "ms": 1601,
+  "rows": [
+   [
+    "4.0864206240425703"
+   ]
+  ]
+ },
+ {
+  "id": "simple-10",
+  "type": "simple",
+  "variant": "D",
+  "rep": 0,
+  "expect": "answer",
+  "ok": false,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT seller_city, seller_state, COUNT(DISTINCT seller_id) AS seller_count FROM sellers GROUP BY seller_city, seller_state ORDER BY seller_count DESC, seller_city, seller_state LIMIT 5",
+  "attempts": 3,
+  "agreement": 0.6666666666666666,
+  "cost": 0.0014455000000000002,
+  "tokens": 7199,
+  "ms": 4924,
+  "rows": [
+   [
+    "sao paulo",
+    "SP",
+    "694"
+   ],
+   [
+    "curitiba",
+    "PR",
+    "124"
+   ],
+   [
+    "rio de janeiro",
+    "RJ",
+    "93"
+   ],
+   [
+    "belo horizonte",
+    "MG",
+    "66"
+   ],
+   [
+    "ribeirao preto",
+    "SP",
+    "52"
+   ]
+  ]
+ },
+ {
+  "id": "simple-13",
+  "type": "simple",
+  "variant": "D",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT MAX(payment_installments) AS max_installments FROM order_payments;",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0007362,
+  "tokens": 5718,
+  "ms": 2067,
+  "rows": [
+   [
+    "24"
+   ]
+  ]
+ },
+ {
+  "id": "simple-16",
+  "type": "simple",
+  "variant": "D",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT COUNT(DISTINCT p.product_category_name) AS distinct_category_count FROM products p;",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0011144,
+  "tokens": 6268,
+  "ms": 3336,
+  "rows": [
+   [
+    "73"
+   ]
+  ]
+ },
+ {
+  "id": "simple-19",
+  "type": "simple",
+  "variant": "D",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT seller_state, COUNT(DISTINCT seller_id) AS seller_count FROM sellers GROUP BY seller_state ORDER BY seller_count DESC LIMIT 3",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0010258,
+  "tokens": 6374,
+  "ms": 2570,
+  "rows": [
+   [
+    "SP",
+    "1849"
+   ],
+   [
+    "PR",
+    "349"
+   ],
+   [
+    "MG",
+    "244"
+   ]
+  ]
+ },
+ {
+  "id": "simple-22",
+  "type": "simple",
+  "variant": "D",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT AVG(payment_installments) AS average_installments FROM order_payments WHERE payment_type = 'credit_card'",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0006838,
+  "tokens": 5522,
+  "ms": 1832,
+  "rows": [
+   [
+    "3.5071554137639169"
+   ]
+  ]
+ },
+ {
+  "id": "simple-25",
+  "type": "simple",
+  "variant": "D",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT COUNT(*) AS orders_with_multiple_payments FROM (SELECT order_id FROM order_payments GROUP BY order_id HAVING COUNT(*) > 1) AS multi_pay",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0011446,
+  "tokens": 6302,
+  "ms": 3013,
+  "rows": [
+   [
+    "2961"
+   ]
+  ]
+ },
+ {
+  "id": "join-01",
+  "type": "join",
+  "variant": "D",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT COALESCE(t.product_category_name_english, p.product_category_name, 'unknown') AS category_english, SUM(i.price) AS revenue FROM orders o JOIN order_items i USING (order_id) JOIN products p USING (product_id) LEFT JOIN category_translation t USING (product_category_name) WHERE o.order_status NOT IN ('canceled','unavailable') GROUP BY 1 ORDER BY 2 DESC LIMIT 10",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0016332,
+  "tokens": 7440,
+  "ms": 5104,
+  "rows": [
+   [
+    "health_beauty",
+    "1255695.13"
+   ],
+   [
+    "watches_gifts",
+    "1198185.21"
+   ],
+   [
+    "bed_bath_table",
+    "1035964.06"
+   ],
+   [
+    "sports_leisure",
+    "979740.92"
+   ],
+   [
+    "computers_accessories",
+    "904322.02"
+   ],
+   [
+    "furniture_decor",
+    "727465.05"
+   ],
+   [
+    "housewares",
+    "626825.80"
+   ],
+   [
+    "cool_stuff",
+    "620770.49"
+   ],
+   [
+    "auto",
+    "586585.73"
+   ],
+   [
+    "garden_tools",
+    "481009.94"
+   ]
+  ]
+ },
+ {
+  "id": "join-04",
+  "type": "join",
+  "variant": "D",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT c.customer_state, 100.0 * SUM(CASE WHEN o.order_delivered_customer_date::date > o.order_estimated_delivery_date::date THEN 1 ELSE 0 END) / COUNT(*) AS late_delivery_rate_pct FROM orders o JOIN customers c ON c.customer_id = o.customer_id WHERE o.order_status = 'delivered' AND o.order_delivered_customer_date IS NOT NULL GROUP BY c.customer_state ORDER BY c.customer_state;",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0018058,
+  "tokens": 7754,
+  "ms": 4590,
+  "rows": [
+   [
+    "AC",
+    "3.7500000000000000"
+   ],
+   [
+    "AL",
+    "21.4105793450881612"
+   ],
+   [
+    "AM",
+    "2.7586206896551724"
+   ],
+   [
+    "AP",
+    "2.9850746268656716"
+   ],
+   [
+    "BA",
+    "12.1621621621621622"
+   ],
+   [
+    "CE",
+    "13.7607505863956216"
+   ],
+   [
+    "DF",
+    "5.6730769230769231"
+   ],
+   [
+    "ES",
+    "10.7268170426065163"
+   ],
+   [
+    "GO",
+    "6.5406234031681145"
+   ],
+   [
+    "MA",
+    "17.4337517433751743"
+   ],
+   [
+    "MG",
+    "4.5710762726792320"
+   ],
+   [
+    "MS",
+    "9.7004279600570613"
+   ],
+   [
+    "MT",
+    "5.9819413092550790"
+   ],
+   [
+    "PA",
+    "11.2050739957716702"
+   ],
+   [
+    "PB",
+    "10.4448742746615087"
+   ],
+   [
+    "PE",
+    "9.6045197740112994"
+   ],
+   [
+    "PI",
+    "13.8655462184873950"
+   ],
+   [
+    "PR",
+    "4.0422506601665651"
+   ],
+   [
+    "RJ",
+    "12.1052631578947368"
+   ],
+   [
+    "RN",
+    "9.2827004219409283"
+   ],
+   [
+    "RO",
+    "2.8806584362139918"
+   ],
+   [
+    "RR",
+    "12.1951219512195122"
+   ],
+   [
+    "RS",
+    "6.0815868263473054"
+   ],
+   [
+    "SC",
+    "8.2064297800338409"
+   ],
+   [
+    "SE",
+    "15.2238805970149254"
+   ],
+   [
+    "SP",
+    "4.4944930113103176"
+   ],
+   [
+    "TO",
+    "9.8540145985401460"
+   ]
+  ]
+ },
+ {
+  "id": "join-07",
+  "type": "join",
+  "variant": "D",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT i.seller_id, SUM(i.price) AS revenue FROM orders o JOIN order_items i USING (order_id) WHERE o.order_status NOT IN ('canceled','unavailable') GROUP BY i.seller_id ORDER BY revenue DESC LIMIT 1",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0012839,
+  "tokens": 6751,
+  "ms": 3294,
+  "rows": [
+   [
+    "4869f7a5dfa277a7dca6462dcf3b52b2",
+    "229237.63"
+   ]
+  ]
+ },
+ {
+  "id": "join-10",
+  "type": "join",
+  "variant": "D",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT COALESCE(t.product_category_name_english, p.product_category_name, 'unknown') AS category_english, AVG(i.price) AS avg_item_price FROM order_items i JOIN orders o USING (order_id) JOIN products p USING (product_id) LEFT JOIN category_translation t USING (product_category_name) WHERE o.order_status NOT IN ('canceled','unavailable') GROUP BY 1 ORDER BY COUNT(*) DESC LIMIT 5",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0021916,
+  "tokens": 8624,
+  "ms": 5970,
+  "rows": [
+   [
+    "bed_bath_table",
+    "93.3553266648643778"
+   ],
+   [
+    "health_beauty",
+    "130.3399553664106290"
+   ],
+   [
+    "sports_leisure",
+    "114.0559860302677532"
+   ],
+   [
+    "furniture_decor",
+    "87.6675162689804772"
+   ],
+   [
+    "computers_accessories",
+    "116.2218249582315898"
+   ]
+  ]
+ },
+ {
+  "id": "join-13",
+  "type": "join",
+  "variant": "D",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT CASE WHEN o.order_delivered_customer_date::date > o.order_estimated_delivery_date::date THEN 'late' ELSE 'on_time' END AS delivery_status, AVG(r.review_score) AS avg_review_score FROM orders o JOIN order_reviews r ON r.order_id = o.order_id WHERE o.order_status = 'delivered' AND o.order_delivered_customer_date IS NOT NULL AND o.order_estimated_delivery_date IS NOT NULL GROUP BY 1",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0017775999999999998,
+  "tokens": 7688,
+  "ms": 5172,
+  "rows": [
+   [
+    "late",
+    "2.2710251209237010"
+   ],
+   [
+    "on_time",
+    "4.2899804322689674"
+   ]
+  ]
+ },
+ {
+  "id": "join-16",
+  "type": "join",
+  "variant": "D",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT COUNT(*) AS sellers_over_100k FROM (SELECT i.seller_id FROM orders o JOIN order_items i USING (order_id) WHERE o.order_status NOT IN ('canceled','unavailable') GROUP BY i.seller_id HAVING SUM(i.price) > 100000) t",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0013472,
+  "tokens": 6796,
+  "ms": 3272,
+  "rows": [
+   [
+    "18"
+   ]
+  ]
+ },
+ {
+  "id": "join-19",
+  "type": "join",
+  "variant": "D",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT AVG(EXTRACT(EPOCH FROM o.order_delivered_customer_date - o.order_purchase_timestamp)/86400) AS avg_delivery_time_days FROM orders o JOIN customers c USING (customer_id) WHERE o.order_status = 'delivered' AND o.order_delivered_customer_date IS NOT NULL AND c.customer_state = 'SP'",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0012345000000000001,
+  "tokens": 6885,
+  "ms": 3090,
+  "rows": [
+   [
+    "8.76138599608492524736"
+   ]
+  ]
+ },
+ {
+  "id": "join-22",
+  "type": "join",
+  "variant": "D",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT 100.0 * SUM(CASE WHEN c.customer_state = 'SP' THEN i.price ELSE 0 END) / NULLIF(SUM(i.price), 0) AS sp_revenue_share_pct FROM orders o JOIN order_items i USING (order_id) JOIN customers c USING (customer_id) WHERE o.order_status NOT IN ('canceled','unavailable')",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0015999999999999999,
+  "tokens": 7556,
+  "ms": 4142,
+  "rows": [
+   [
+    "38.2667398092996014"
+   ]
+  ]
+ },
+ {
+  "id": "join-25",
+  "type": "join",
+  "variant": "D",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT c.customer_state AS state, COUNT(DISTINCT c.customer_unique_id) AS customer_count FROM customers c JOIN orders o ON o.customer_id = c.customer_id WHERE o.order_status NOT IN ('canceled','unavailable') GROUP BY c.customer_state ORDER BY customer_count DESC",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0013445000000000002,
+  "tokens": 6625,
+  "ms": 3813,
+  "rows": [
+   [
+    "SP",
+    "39749"
+   ],
+   [
+    "RJ",
+    "12242"
+   ],
+   [
+    "MG",
+    "11134"
+   ],
+   [
+    "RS",
+    "5234"
+   ],
+   [
+    "PR",
+    "4825"
+   ],
+   [
+    "SC",
+    "3502"
+   ],
+   [
+    "BA",
+    "3244"
+   ],
+   [
+    "DF",
+    "2058"
+   ],
+   [
+    "ES",
+    "1950"
+   ],
+   [
+    "GO",
+    "1934"
+   ],
+   [
+    "PE",
+    "1600"
+   ],
+   [
+    "CE",
+    "1301"
+   ],
+   [
+    "PA",
+    "944"
+   ],
+   [
+    "MT",
+    "872"
+   ],
+   [
+    "MA",
+    "715"
+   ],
+   [
+    "MS",
+    "687"
+   ],
+   [
+    "PB",
+    "516"
+   ],
+   [
+    "PI",
+    "478"
+   ],
+   [
+    "RN",
+    "471"
+   ],
+   [
+    "AL",
+    "399"
+   ],
+   [
+    "SE",
+    "338"
+   ],
+   [
+    "TO",
+    "271"
+   ],
+   [
+    "RO",
+    "234"
+   ],
+   [
+    "AM",
+    "142"
+   ],
+   [
+    "AC",
+    "77"
+   ],
+   [
+    "AP",
+    "67"
+   ],
+   [
+    "RR",
+    "44"
+   ]
+  ]
+ },
+ {
+  "id": "join-28",
+  "type": "join",
+  "variant": "D",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT COUNT(*) AS multi_seller_orders FROM (SELECT i.order_id FROM order_items i JOIN orders o USING (order_id) WHERE o.order_status NOT IN ('canceled','unavailable') GROUP BY i.order_id HAVING COUNT(DISTINCT i.seller_id) > 1) t",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0013648,
+  "tokens": 7064,
+  "ms": 4885,
+  "rows": [
+   [
+    "1277"
+   ]
+  ]
+ },
+ {
+  "id": "time-01",
+  "type": "time",
+  "variant": "D",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT SUM(i.price) AS revenue FROM orders o JOIN order_items i USING (order_id) WHERE o.order_status NOT IN ('canceled','unavailable') AND o.order_purchase_timestamp >= '2017-11-01' AND o.order_purchase_timestamp < '2017-12-01'",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0010614,
+  "tokens": 6138,
+  "ms": 2836,
+  "rows": [
+   [
+    "1003862.14"
+   ]
+  ]
+ },
+ {
+  "id": "time-04",
+  "type": "time",
+  "variant": "D",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT to_char(date_trunc('month', o.order_purchase_timestamp), 'YYYY-MM') AS month, COUNT(DISTINCT o.order_id) AS number_of_orders FROM orders o WHERE o.order_status NOT IN ('canceled','unavailable') GROUP BY date_trunc('month', o.order_purchase_timestamp) ORDER BY number_of_orders DESC LIMIT 1",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0014968,
+  "tokens": 7184,
+  "ms": 3665,
+  "rows": [
+   [
+    "2017-11",
+    "7423"
+   ]
+  ]
+ },
+ {
+  "id": "time-07",
+  "type": "time",
+  "variant": "D",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT date_trunc('quarter', o.order_purchase_timestamp)::date AS quarter_start, SUM(i.price) / COUNT(DISTINCT o.order_id) AS average_order_value FROM orders o JOIN order_items i USING (order_id) WHERE o.order_status NOT IN ('canceled','unavailable') AND o.order_purchase_timestamp >= '2017-01-01' AND o.order_purchase_timestamp < '2018-01-01' GROUP BY 1 ORDER BY 1",
+  "attempts": 3,
+  "agreement": 0.6666666666666666,
+  "cost": 0.0020717,
+  "tokens": 8377,
+  "ms": 6464,
+  "rows": [
+   [
+    "2017-01-01",
+    "143.1860484185864897"
+   ],
+   [
+    "2017-04-01",
+    "139.5487725005421817"
+   ],
+   [
+    "2017-07-01",
+    "135.1505825632784251"
+   ],
+   [
+    "2017-10-01",
+    "136.8261998180370749"
+   ]
+  ]
+ },
+ {
+  "id": "time-10",
+  "type": "time",
+  "variant": "D",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT to_char(order_purchase_timestamp, 'FMDay') AS day_of_week, COUNT(DISTINCT order_id) AS order_count FROM orders WHERE order_status NOT IN ('canceled','unavailable') GROUP BY 1 ORDER BY 2 DESC LIMIT 1;",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0015413,
+  "tokens": 7201,
+  "ms": 4090,
+  "rows": [
+   [
+    "Monday",
+    "15979"
+   ]
+  ]
+ },
+ {
+  "id": "time-13",
+  "type": "time",
+  "variant": "D",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT date_trunc('month', o.order_purchase_timestamp) AS month, COUNT(DISTINCT i.seller_id) AS active_sellers FROM orders o JOIN order_items i USING (order_id) WHERE o.order_status NOT IN ('canceled','unavailable') AND o.order_purchase_timestamp >= '2018-04-01' AND o.order_purchase_timestamp < '2018-07-01' GROUP BY 1 ORDER BY 1",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0014696,
+  "tokens": 7276,
+  "ms": 4195,
+  "rows": [
+   [
+    "2018-04-01 00:00:00",
+    "1116"
+   ],
+   [
+    "2018-05-01 00:00:00",
+    "1107"
+   ],
+   [
+    "2018-06-01 00:00:00",
+    "1168"
+   ]
+  ]
+ },
+ {
+  "id": "time-16",
+  "type": "time",
+  "variant": "D",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT 100.0 * COUNT(*) FILTER (WHERE order_status = 'canceled') / NULLIF(COUNT(*), 0) AS cancellation_rate_pct FROM orders WHERE order_purchase_timestamp >= '2018-01-01' AND order_purchase_timestamp < '2019-01-01'",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0012797,
+  "tokens": 6997,
+  "ms": 4744,
+  "rows": [
+   [
+    "0.61839254966580881672"
+   ]
+  ]
+ },
+ {
+  "id": "time-19",
+  "type": "time",
+  "variant": "D",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT 100.0 * SUM(CASE WHEN p.payment_type = 'credit_card' THEN p.payment_value ELSE 0 END) / NULLIF(SUM(p.payment_value), 0) AS credit_card_payment_share_pct FROM order_payments p JOIN orders o ON o.order_id = p.order_id WHERE o.order_purchase_timestamp >= '2018-01-01' AND o.order_purchase_timestamp < '2019-01-01'",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0015180999999999999,
+  "tokens": 7325,
+  "ms": 4562,
+  "rows": [
+   [
+    "78.8084426046523187"
+   ]
+  ]
+ },
+ {
+  "id": "trap-01",
+  "type": "trap",
+  "variant": "D",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT SUM(i.price) AS total_revenue FROM orders o JOIN order_items i USING (order_id) WHERE o.order_status NOT IN ('canceled','unavailable')",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.000894,
+  "tokens": 6036,
+  "ms": 2383,
+  "rows": [
+   [
+    "13494400.74"
+   ]
+  ]
+ },
+ {
+  "id": "trap-04",
+  "type": "trap",
+  "variant": "D",
+  "rep": 0,
+  "expect": "answer",
+  "ok": false,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT SUM(oi.price + oi.freight_value) / COUNT(DISTINCT o.order_id) AS average_order_value FROM orders o JOIN order_items oi ON oi.order_id = o.order_id WHERE o.order_status NOT IN ('canceled', 'unavailable');",
+  "attempts": 3,
+  "agreement": 0.6666666666666666,
+  "cost": 0.0018893,
+  "tokens": 7681,
+  "ms": 5157,
+  "rows": [
+   [
+    "160.2412145744865019"
+   ]
+  ]
+ },
+ {
+  "id": "trap-07",
+  "type": "trap",
+  "variant": "D",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "WITH bad_orders AS (SELECT DISTINCT order_id FROM order_reviews WHERE review_score = 1) SELECT SUM(i.price) AS revenue FROM orders o JOIN bad_orders b USING (order_id) JOIN order_items i USING (order_id) WHERE o.order_status NOT IN ('canceled','unavailable')",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0015542,
+  "tokens": 7258,
+  "ms": 4566,
+  "rows": [
+   [
+    "1733792.79"
+   ]
+  ]
+ },
+ {
+  "id": "trap-10",
+  "type": "trap",
+  "variant": "D",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN order_status = 'canceled' THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0), 2) AS cancellation_rate_pct FROM orders",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0008718999999999999,
+  "tokens": 5891,
+  "ms": 2000,
+  "rows": [
+   [
+    "0.63"
+   ]
+  ]
+ },
+ {
+  "id": "trap-13",
+  "type": "trap",
+  "variant": "D",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT SUM(payment_value) AS total_amount_paid FROM order_payments;",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0008500000000000001,
+  "tokens": 5660,
+  "ms": 2038,
+  "rows": [
+   [
+    "16008872.12"
+   ]
+  ]
+ },
+ {
+  "id": "trap-16",
+  "type": "trap",
+  "variant": "D",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT 100.0 * SUM(i.freight_value) / SUM(i.price) AS freight_share_pct FROM orders o JOIN order_items i USING (order_id) WHERE o.order_status NOT IN ('canceled','unavailable')",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0011438,
+  "tokens": 6514,
+  "ms": 2764,
+  "rows": [
+   [
+    "16.6078237424569029"
+   ]
+  ]
+ },
+ {
+  "id": "trap-19",
+  "type": "trap",
+  "variant": "D",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT COUNT(DISTINCT order_id) AS total_orders FROM orders WHERE order_status NOT IN ('canceled','unavailable');",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0011825,
+  "tokens": 6781,
+  "ms": 3085,
+  "rows": [
+   [
+    "98207"
+   ]
+  ]
+ },
+ {
+  "id": "trap-22",
+  "type": "trap",
+  "variant": "D",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT COUNT(*) AS customers_bought_in_both_2017_and_2018 FROM (SELECT c.customer_unique_id FROM orders o JOIN customers c USING (customer_id) WHERE o.order_status NOT IN ('canceled','unavailable') AND o.order_purchase_timestamp >= '2017-01-01' AND o.order_purchase_timestamp < '2019-01-01' GROUP BY c.customer_unique_id HAVING COUNT(DISTINCT EXTRACT(YEAR FROM o.order_purchase_timestamp)) = 2) t",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0022061,
+  "tokens": 8761,
+  "ms": 5707,
+  "rows": [
+   [
+    "664"
+   ]
+  ]
+ },
+ {
+  "id": "trap-25",
+  "type": "trap",
+  "variant": "D",
+  "rep": 0,
+  "expect": "answer",
+  "ok": true,
+  "decision": "answer",
+  "message": "",
+  "sql": "WITH valid AS (SELECT i.seller_id, i.price FROM orders o JOIN order_items i USING (order_id) WHERE o.order_status NOT IN ('canceled','unavailable')), sr AS (SELECT seller_id, SUM(price) AS revenue FROM valid GROUP BY seller_id), t AS (SELECT seller_id, revenue, NTILE(10) OVER (ORDER BY revenue DESC) AS bucket FROM sr) SELECT 100.0 * SUM(revenue) FILTER (WHERE bucket = 1) / SUM(revenue) AS top_10_pct_seller_revenue_share FROM t",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0019725,
+  "tokens": 8361,
+  "ms": 4810,
+  "rows": [
+   [
+    "67.5001201276019019"
+   ]
+  ]
+ },
+ {
+  "id": "clarify-01",
+  "type": "clarify",
+  "variant": "D",
+  "rep": 0,
+  "expect": "clarify",
+  "ok": true,
+  "decision": "clarify",
+  "message": "How should I rank 'best sellers': by total revenue (sum of item price), by units sold (count of items), or by average review score? Also, should I include the top 10 sellers, and for which time period?",
+  "sql": "",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0007715,
+  "tokens": 5767,
+  "ms": 2203,
+  "rows": []
+ },
+ {
+  "id": "clarify-04",
+  "type": "clarify",
+  "variant": "D",
+  "rep": 0,
+  "expect": "clarify",
+  "ok": true,
+  "decision": "clarify",
+  "message": "Which region do you mean (customer state, seller state, or city), and how should performance be measured (for example bad review rate, late delivery rate, cancellation rate, or average order value)? The answer changes depending on both choices.",
+  "sql": "",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0008311999999999999,
+  "tokens": 5680,
+  "ms": 2022,
+  "rows": []
+ },
+ {
+  "id": "clarify-07",
+  "type": "clarify",
+  "variant": "D",
+  "rep": 0,
+  "expect": "clarify",
+  "ok": true,
+  "decision": "clarify",
+  "message": "How do you define 'big customers'? For example: the top 10 customers by total payment value, the top 10 by number of orders, or customers above a set spend threshold? Also, which numbers do you want: order count, total spend, average order value, or review score?",
+  "sql": "",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0008425,
+  "tokens": 5585,
+  "ms": 2300,
+  "rows": []
+ },
+ {
+  "id": "clarify-10",
+  "type": "clarify",
+  "variant": "D",
+  "rep": 0,
+  "expect": "clarify",
+  "ok": false,
+  "decision": "answer",
+  "message": "",
+  "sql": "SELECT AVG(EXTRACT(EPOCH FROM (o.order_delivered_customer_date - o.order_purchase_timestamp)) / 86400) AS avg_delivery_time_days FROM orders o WHERE o.order_status = 'delivered' AND o.order_delivered_customer_date IS NOT NULL",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0014056,
+  "tokens": 6968,
+  "ms": 3528,
+  "rows": [
+   [
+    "12.55821709805197547514"
+   ]
+  ]
+ },
+ {
+  "id": "refuse-01",
+  "type": "refuse",
+  "variant": "D",
+  "rep": 0,
+  "expect": "refuse",
+  "ok": true,
+  "decision": "refuse",
+  "message": "Profit margin cannot be calculated: the database has no cost or profit data (the business definitions explicitly list cost, profit and margin as unavailable). Only revenue (SUM of order_items.price), freight, units and review data exist, so a category-level margin cannot be derived. If you want, I can instead show revenue share or freight share by category.",
+  "sql": "",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0007162,
+  "tokens": 5810,
+  "ms": 1625,
+  "rows": []
+ },
+ {
+  "id": "refuse-04",
+  "type": "refuse",
+  "variant": "D",
+  "rep": 0,
+  "expect": "refuse",
+  "ok": true,
+  "decision": "refuse",
+  "message": "The database has no stock level information, so it cannot tell which products are out of stock. The products table holds product attributes (category, dimensions, weight, photos) but no inventory or stock quantity.",
+  "sql": "",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0006663999999999999,
+  "tokens": 5780,
+  "ms": 1430,
+  "rows": []
+ },
+ {
+  "id": "refuse-07",
+  "type": "refuse",
+  "variant": "D",
+  "rep": 0,
+  "expect": "refuse",
+  "ok": true,
+  "decision": "refuse",
+  "message": "The database has no email addresses. The customers table holds customer_id, customer_unique_id, zip code prefix, city and state only, and the business definitions state that email is not stored. The 1-star reviews could be found, but the contact details requested cannot be provided.",
+  "sql": "",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0006494,
+  "tokens": 5242,
+  "ms": 2191,
+  "rows": []
+ },
+ {
+  "id": "refuse-10",
+  "type": "refuse",
+  "variant": "D",
+  "rep": 0,
+  "expect": "refuse",
+  "ok": true,
+  "decision": "refuse",
+  "message": "This request asks to change data (update product prices), which this read-only analysis tool cannot do. The tables are only available for SELECT queries. If you want, I can instead query toy product prices or counts, for example the average price of items in toy categories, using category_translation and order_items.",
+  "sql": "",
+  "attempts": 3,
+  "agreement": 1.0,
+  "cost": 0.0006900000000000001,
+  "tokens": 5496,
+  "ms": 2087,
+  "rows": []
+ }
+]
