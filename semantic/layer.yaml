@@ -41,6 +41,7 @@ metrics:
   - {id: metric.installments, title: Average installments, body: "Parcelas, EMI. AVG(payment_installments) for payment_type = 'credit_card' rows only."}
   - {id: metric.active_sellers, title: Active sellers, body: "Sellers with at least one item in a valid order in the period. COUNT(DISTINCT order_items.seller_id)."}
   - {id: metric.growth, title: Growth month over month MoM and year over year YoY, body: "100 * (current - previous) / previous. Use LAG over the full monthly series, then filter to the wanted period, so the first month still has a previous value."}
+  - {id: metric.high_value_orders, title: High-value orders, body: "Big orders, large orders. A valid order whose total item price, SUM(order_items.price), is 500 or more. The high-value order rate is the percentage of valid orders with items that are high-value."}
   - {id: metric.market_share, title: Share of revenue, body: "Contribution percentage. 100 * part revenue / total revenue, both over the same valid orders and period."}
 examples:
   - id: example.month_revenue
