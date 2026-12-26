@@ -4,6 +4,7 @@ services:
     name: queryproof
     runtime: docker
     plan: free
+    region: singapore  # same region as the Neon database
     healthCheckPath: /api/examples
     envVars:
       - {key: DAILY_DEMO_BUDGET_USD, value: "0.10"}
