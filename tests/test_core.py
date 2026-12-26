@@ -106,3 +106,12 @@ def test_a_declined_request_is_reported(monkeypatch):
 def test_prompts_do_not_ask_for_reasoning_in_the_output():
     from queryproof.agent import SQL_SCHEMA
     assert not {"plan", "reasoning", "thinking"} & set(SQL_SCHEMA["properties"])
+
+def test_valid_orders_rule_comes_with_definitions_that_need_it():
+    from queryproof.semantic import with_valid_orders_rule as add
+    ids = lambda docs: [d["id"] for d in docs]
+    repeat = {"id": "metric.repeat_rate", "title": "", "body": "2 or more valid orders"}
+    rule = {"id": "rule.valid_orders", "title": "", "body": "sales metrics count valid orders only"}
+    assert ids(add([repeat])) == ["metric.repeat_rate", "rule.valid_orders"]
+    assert ids(add([repeat, rule])) == ["metric.repeat_rate", "rule.valid_orders"]
+    assert ids(add([{"id": "x", "title": "", "body": "AVG(review_score)"}])) == ["x"]

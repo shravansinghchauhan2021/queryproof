@@ -49,6 +49,13 @@ def search(question, k=8, mode="vector"):  # vector beat hybrid on the developme
         rows = conn.execute(SEARCH, params).fetchall()
     return [{"id": r[0], "title": r[1], "body": r[2]} for r in rows if r[3] > 0]
 
+def with_valid_orders_rule(docs):
+    """Many definitions say "valid orders". If search found one of them but not the rule that defines it, add the rule."""
+    rule = next(d for d in documents() if d["id"] == "rule.valid_orders")
+    if any("valid order" in d["body"] for d in docs) and rule["id"] not in [d["id"] for d in docs]:
+        return docs + [{k: rule[k] for k in ("id", "title", "body")}]
+    return docs
+
 if __name__ == "__main__":
     with psycopg.connect(settings.admin_database_url) as c:
         print("indexed", index(c), "documents")

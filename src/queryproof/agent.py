@@ -93,7 +93,7 @@ def _solve(state, repair, temperature=0.0):
 
 def retrieve(state):
     t = time.perf_counter()
-    docs = semantic.search(state["question"]) if VARIANTS[state["variant"]]["search"] and state["source"].semantic else []
+    docs = semantic.with_valid_orders_rule(semantic.search(state["question"])) if VARIANTS[state["variant"]]["search"] and state["source"].semantic else []
     return {"docs": docs, "steps": [{"step": "retrieve", "found": [d["id"] for d in docs], "ms": _ms(t)}]}
 
 def solve(state):

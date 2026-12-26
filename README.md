@@ -3,7 +3,7 @@
 An AI data analyst that answers business questions with SQL you can check, and says no when the data cannot answer.
 Data: 99,441 real marketplace orders (Olist, Brazil, 2016-2018).
 
-**Status:** built and tested. Both final evaluations have been run once.
+**Live demo:** https://queryproof.onrender.com (free hosting: after a quiet period the first visit takes about a minute)
 
 ## How it works
 
@@ -27,6 +27,8 @@ Data: 99,441 real marketplace orders (Olist, Brazil, 2016-2018).
 - Semantic search made the difference: by majority of 3 runs, 28 questions became right and 1 became wrong.
 - Repair was never triggered in version C on this set, so B and C behaved as the same system here; the gap between them is run-to-run variation. BIRD is where repair helped.
 - All 25 explanations checked used only numbers found in the result. Latency excludes the explanation step.
+
+- These scores were measured before one later fix. On the live site, "What is the repeat customer rate?" (a locked question that had passed) returned 3.06% instead of 3.04%: search found the metric but not the rule defining "valid orders". That rule is now added whenever a found definition uses the term. The locked set was not run again; the development score is unchanged at 93.0%.
 
 **BIRD Mini-Dev, PostgreSQL (500 questions, strict execution accuracy)**
 
